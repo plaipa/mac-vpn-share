@@ -11,8 +11,8 @@ enum Lang: String, CaseIterable, Identifiable {
 
 private let strings: [String: (en: String, fa: String)] = [
     "title": ("Share VPN", "اشتراک VPN"),
-    "subtitle": ("Share your Mac's VPN with LAN devices and PlayStation",
-                 "اشتراک VPN مک با دستگاه‌های لن و پلی‌استیشن"),
+    "subtitle": ("Send Internet Sharing devices (LAN, PlayStation, hotspot) through your Mac's VPN",
+                 "عبور دادن دستگاه‌های اشتراک اینترنت (لن، پلی‌استیشن، هات‌اسپات) از VPN مک"),
     "tab_settings": ("Settings", "تنظیمات"),
     "tab_help": ("Help", "راهنما"),
 
@@ -26,35 +26,31 @@ private let strings: [String: (en: String, fa: String)] = [
     "routing_on": ("Active", "فعال"),
     "routing_off": ("Not active", "غیرفعال"),
 
+    "sharing_box": ("Internet Sharing (set in System Settings)", "اشتراک اینترنت (در System Settings تنظیم می‌شود)"),
     "source": ("Internet source", "منبع اینترنت"),
-    "upstream": ("Physical connection", "اتصال فیزیکی"),
+    "shared_to": ("Shared to", "اشتراک با"),
+    "hotspot": ("Wi-Fi hotspot", "هات‌اسپات وای‌فای"),
+    "none": ("none", "هیچ‌کدام"),
+    "unknown": ("not set", "تنظیم نشده"),
+    "sharing_note": ("macOS protects Internet Sharing, so this app can't change its source or outputs. Change them in System Settings, then press Apply below.",
+                     "macOS از Internet Sharing محافظت می‌کند و این اپ نمی‌تواند منبع یا خروجی‌هایش را عوض کند. آن‌ها را در System Settings تغییر دهید و بعد پایین «اعمال» را بزنید."),
+    "hotspot_warn": ("The Wi-Fi hotspot can't work while Wi-Fi is the internet source. Use iPhone USB or Ethernet as the source.",
+                     "وقتی منبع اینترنت وای‌فای است، هات‌اسپات کار نمی‌کند. منبع را روی iPhone USB یا اترنت بگذارید."),
+    "open_settings": ("Open Sharing settings", "باز کردن تنظیمات اشتراک"),
+
+    "route_box": ("VPN routing", "مسیر VPN"),
     "route": ("Send shared traffic through", "ترافیک اشتراکی از کجا برود"),
     "route_auto": ("VPN (auto-detect)", "VPN (تشخیص خودکار)"),
     "route_direct": ("Direct, without VPN", "مستقیم، بدون VPN"),
-    "route_hint": ("The VPN must be connected before you press Apply.",
-                   "قبل از زدن «اعمال» باید VPN وصل باشد."),
-
-    "outputs": ("Share with", "اشتراک با"),
-    "hotspot": ("Mac Wi-Fi hotspot", "هات‌اسپات وای‌فای مک"),
-    "hotspot_warn": ("The Wi-Fi hotspot can't run while Wi-Fi is the internet source. Choose iPhone USB or an Ethernet connection as the physical connection.",
-                     "وقتی منبع اینترنت وای‌فای است، هات‌اسپات مک روشن نمی‌شود. اتصال فیزیکی را روی iPhone USB یا اترنت بگذارید."),
-    "hotspot_note": ("Hotspot name and password are set once in System Settings.",
-                     "نام و رمز هات‌اسپات یک بار در System Settings تنظیم می‌شود."),
-    "no_outputs": ("No other network adapters found.", "آداپتور شبکه دیگری پیدا نشد."),
+    "route_hint": ("Connect the VPN first. Press Apply again after a reboot, a VPN reconnect, or a change in Internet Sharing.",
+                   "اول VPN را وصل کنید. بعد از ری‌استارت، وصل شدن دوباره VPN یا تغییر در اشتراک اینترنت دوباره «اعمال» را بزنید."),
 
     "apply": ("Apply", "اعمال"),
-    "stop": ("Turn off sharing", "خاموش کردن اشتراک"),
-    "restore": ("Restore original settings", "بازگردانی تنظیمات اولیه"),
+    "remove": ("Remove VPN routing", "حذف مسیر VPN"),
     "refresh": ("Refresh", "تازه‌سازی"),
-    "open_settings": ("Open Sharing settings", "باز کردن تنظیمات اشتراک"),
     "working": ("Working… enter your Mac password when asked.",
                 "در حال انجام… وقتی خواسته شد رمز مک را وارد کنید."),
     "cancelled": ("Cancelled.", "لغو شد."),
-    "pick_output": ("Select at least one output.", "حداقل یک خروجی انتخاب کنید."),
-    "confirm_apply_title": ("Change Internet Sharing?", "اشتراک اینترنت تغییر کند؟"),
-    "confirm_apply": ("This rewrites macOS Internet Sharing and restarts it. Sharing is interrupted for a few seconds. A backup of your current settings is kept.",
-                      "این کار تنظیمات اشتراک اینترنت macOS را عوض و آن را ری‌استارت می‌کند. چند ثانیه اشتراک قطع می‌شود. از تنظیمات فعلی شما پشتیبان گرفته می‌شود."),
-    "cancel": ("Cancel", "انصراف"),
 ]
 
 func tr(_ key: String, _ lang: Lang) -> String {
@@ -70,28 +66,36 @@ func helpSections(_ lang: Lang) -> [HelpSection] {
     if lang == .fa {
         return [
             HelpSection(heading: "چه کار می‌کند؟",
-                        body: "وقتی در مک Internet Sharing روشن است، دستگاه‌های وصل‌شده (پلی‌استیشن، کامپیوتر روی کابل شبکه، گوشی روی هات‌اسپات مک) اینترنت را مستقیم از اتصال فیزیکی مک می‌گیرند و از VPN رد نمی‌شوند. این اپ ترافیک آن‌ها را به رابط VPN مک هدایت می‌کند و روی آن NAT می‌زند. همین‌طور خودِ Internet Sharing را هم می‌تواند تنظیم کند: منبع اینترنت و خروجی‌ها."),
+                        body: "وقتی در مک Internet Sharing روشن است، دستگاه‌های وصل‌شده (پلی‌استیشن، کامپیوتر روی کابل شبکه، گوشی روی هات‌اسپات مک) اینترنت را مستقیم از اتصال فیزیکی مک می‌گیرند و از VPN رد نمی‌شوند. این اپ ترافیک آن‌ها را به رابط VPN مک هدایت می‌کند و روی آن NAT می‌زند."),
             HelpSection(heading: "طرز استفاده",
-                        body: "۱. VPN را روی مک وصل کنید.\n۲. «اتصال فیزیکی» را انتخاب کنید (مثلاً Wi-Fi یا iPhone USB).\n۳. «ترافیک اشتراکی از کجا برود» را روی VPN یا مستقیم بگذارید.\n۴. خروجی‌ها را تیک بزنید: آداپتور شبکه (لن، پلی‌استیشن) و/یا هات‌اسپات وای‌فای مک.\n۵. «اعمال» را بزنید و رمز مک را وارد کنید.\n۶. پلی‌استیشن را با کابل وصل کنید و شبکه‌اش را روی «خودکار» (DHCP) بگذارید."),
+                        body: "۱. VPN را روی مک وصل کنید.\n۲. در System Settings › General › Sharing › Internet Sharing اشتراک را روشن کنید و منبع (مثلاً Wi-Fi یا iPhone USB) و خروجی‌ها (آداپتور شبکه یا هات‌اسپات) را انتخاب کنید.\n۳. در این اپ «ترافیک اشتراکی از کجا برود» را روی VPN (خودکار)، یک رابط مشخص یا مستقیم بگذارید.\n۴. «اعمال» را بزنید و رمز مک را وارد کنید.\n۵. پلی‌استیشن را با کابل وصل کنید و شبکه‌اش را روی «خودکار» (DHCP) بگذارید."),
+            HelpSection(heading: "چرا اپ منبع و خروجی‌ها را عوض نمی‌کند؟",
+                        body: "macOS اجازه نمی‌دهد برنامه‌ها سرویس Internet Sharing را خودشان ری‌استارت یا روشن کنند (محافظت SIP)، و فقط System Settings می‌تواند آن را کنترل کند. برای همین منبع و خروجی‌ها را آنجا تنظیم کنید؛ اپ آن‌ها را نشان می‌دهد و فقط مسیر VPN را مدیریت می‌کند."),
             HelpSection(heading: "هات‌اسپات وای‌فای مک",
-                        body: "وای‌فای مک همزمان نمی‌تواند هم اینترنت بگیرد و هم هات‌اسپات باشد. برای روشن کردن هات‌اسپات، اتصال فیزیکی را روی iPhone USB (کابل) یا اترنت بگذارید. نام و رمز هات‌اسپات را یک بار در System Settings › General › Sharing › Internet Sharing تنظیم کنید؛ اپ همان را نگه می‌دارد."),
+                        body: "اگر هات‌اسپات را در System Settings روشن کنید، دستگاه‌هایش هم از همان بریج استفاده می‌کنند و از VPN رد می‌شوند (تست نشده). وای‌فای مک همزمان نمی‌تواند هم منبع اینترنت و هم هات‌اسپات باشد؛ منبع را روی iPhone USB (کابل) یا اترنت بگذارید."),
             HelpSection(heading: "با کدام پروتکل‌ها کار می‌کند؟",
                         body: "رابط VPN خودکار پیدا می‌شود (رابطی که مسیر پیش‌فرض اینترنت از آن می‌گذرد). IKEv2 (ipsec) تست شده. L2TP (ppp)، WireGuard و OpenVPN (utun) باید کار کنند ولی تست نشده‌اند. اپ‌های V2Box و Star VPN فقط در حالت VPN/TUN، نه حالت پروکسی. اگر VPN فقط بخشی از آدرس‌ها را بپوشاند (split tunnel) تشخیص خودکار کار نمی‌کند؛ رابط را دستی از لیست انتخاب کنید."),
             HelpSection(heading: "نکته‌ها",
-                        body: "• مسیر VPN موقت است و با ری‌استارت مک یا قطع و وصل شدن VPN پاک می‌شود؛ دوباره «اعمال» را بزنید.\n• وقتی VPN قطع شود، دستگاه‌های اشتراکی اینترنت ندارند (IP واقعی لو نمی‌رود).\n• NAT پلی‌استیشن به خاطر چند لایه NAT احتمالاً «سخت» (Type 3) می‌شود.\n• اگر کند بود، MTU پلی‌استیشن را دستی روی ۱۲۸۰ بگذارید.\n• «بازگردانی تنظیمات اولیه» تنظیمات Internet Sharing را به قبل از اولین استفاده از این اپ برمی‌گرداند."),
+                        body: "• مسیر VPN موقت است و با ری‌استارت مک یا قطع و وصل شدن VPN پاک می‌شود؛ دوباره «اعمال» را بزنید.\n• ترافیک اشتراکی فقط به رابط VPN هدایت می‌شود، پس با قطع VPN دستگاه‌ها باید اینترنتشان قطع شود و به اتصال واقعی برنگردند. این در همه شرایط تأیید نشده است؛ به‌عنوان kill switch روی آن حساب نکنید.\n• NAT پلی‌استیشن به خاطر چند لایه NAT احتمالاً «سخت» (Type 3) می‌شود.\n• اگر کند بود، MTU پلی‌استیشن را دستی روی ۱۲۸۰ بگذارید."),
+            HelpSection(heading: "نکات حقوقی و حریم خصوصی",
+                        body: "Share VPN سرویس VPN ارائه نمی‌دهد و هیچ داده‌ای جمع نمی‌کند: کد شبکه یا ابزار آمارگیری ندارد و فقط تنظیمات شبکه همین مک را عوض می‌کند. استفاده از VPN و اشتراک اتصال با دستگاه‌های دیگر ممکن است در برخی مکان‌ها طبق قانون، شرایط ارائه‌دهنده VPN یا قوانین شبکه محدود باشد و رعایت آن‌ها بر عهده شماست. بدون ضمانت و «همان‌طور که هست» ارائه می‌شود (لایسنس MIT). PlayStation، macOS، Apple، WireGuard و OpenVPN علامت تجاری صاحبان مربوط به خودشان هستند و این پروژه وابسته به آن‌ها یا تأییدشده توسط آن‌ها نیست."),
         ]
     }
     return [
         HelpSection(heading: "What it does",
-                    body: "With macOS Internet Sharing, connected devices (PlayStation, a computer on the cable, phones on the Mac's hotspot) get internet straight from the Mac's physical connection and skip the VPN. This app routes their traffic into the Mac's VPN interface and NATs it there. It can also configure Internet Sharing itself: the source and the outputs."),
+                    body: "With macOS Internet Sharing, connected devices (PlayStation, a computer on the cable, phones on the Mac's hotspot) get internet straight from the Mac's physical connection and skip the VPN. This app routes their traffic into the Mac's VPN interface and NATs it there."),
         HelpSection(heading: "How to use",
-                    body: "1. Connect the VPN on the Mac.\n2. Pick the Physical connection (e.g. Wi-Fi or iPhone USB).\n3. Set \"Send shared traffic through\" to VPN or Direct.\n4. Tick the outputs: network adapters (LAN, PlayStation) and/or the Mac's Wi-Fi hotspot.\n5. Press Apply and enter your Mac password.\n6. Plug the PlayStation in by cable and set its network to automatic (DHCP)."),
+                    body: "1. Connect the VPN on the Mac.\n2. In System Settings › General › Sharing › Internet Sharing, turn sharing on and choose the source (e.g. Wi-Fi or iPhone USB) and the outputs (network adapter or hotspot).\n3. In this app, set \"Send shared traffic through\" to VPN (auto-detect), a specific interface, or Direct.\n4. Press Apply and enter your Mac password.\n5. Plug the PlayStation in by cable and set its network to automatic (DHCP)."),
+        HelpSection(heading: "Why can't the app change the source and outputs?",
+                    body: "macOS doesn't let apps restart or start the Internet Sharing service (System Integrity Protection); only System Settings can control it. So set the source and outputs there; the app shows them and manages only the VPN routing."),
         HelpSection(heading: "Mac Wi-Fi hotspot",
-                    body: "The Mac's Wi-Fi can't be the internet source and a hotspot at the same time. To turn the hotspot on, set the physical connection to iPhone USB (cable) or Ethernet. Set the hotspot name and password once in System Settings › General › Sharing › Internet Sharing; the app keeps them."),
+                    body: "If you turn the hotspot on in System Settings, its devices use the same bridge and are routed through the VPN too (not tested). The Mac's Wi-Fi can't be the internet source and a hotspot at the same time; use iPhone USB (cable) or Ethernet as the source."),
         HelpSection(heading: "Which protocols work?",
                     body: "The VPN interface is detected automatically (the one carrying the default route). IKEv2 (ipsec) is tested. L2TP (ppp), WireGuard and OpenVPN (utun) should work but are untested. V2Box and Star VPN only in VPN/TUN mode, not proxy mode. If the VPN covers only some addresses (split tunnel) auto-detect won't find it; pick the interface from the list instead."),
         HelpSection(heading: "Notes",
-                    body: "• The VPN routing is temporary: it disappears on reboot or when the VPN reconnects. Press Apply again.\n• If the VPN drops, shared devices lose internet (your real IP is never exposed).\n• The PlayStation's NAT type will likely be \"Strict\" (Type 3) because of several NAT layers.\n• If it is slow, set the PlayStation's MTU manually to 1280.\n• \"Restore original settings\" puts Internet Sharing back to how it was before you first used this app."),
+                    body: "• The VPN routing is temporary: it disappears on reboot or when the VPN reconnects. Press Apply again.\n• Shared traffic is routed only into the VPN interface, so if the VPN drops the devices should lose internet instead of falling back to your real connection. This is not verified in every situation: don't rely on it as a kill switch.\n• The PlayStation's NAT type will likely be \"Strict\" (Type 3) because of several NAT layers.\n• If it is slow, set the PlayStation's MTU manually to 1280."),
+        HelpSection(heading: "Legal and privacy",
+                    body: "Share VPN does not provide a VPN service and collects no data: it has no network code and no analytics. It only changes network settings on this Mac. VPN use, and sharing a connection with other devices, may be restricted by law, by your VPN provider's terms or by your network's rules in some places; you are responsible for complying with them. Provided as is, without warranty (MIT license). PlayStation, macOS, Apple, WireGuard and OpenVPN are trademarks of their respective owners; this project is not affiliated with or endorsed by them."),
     ]
 }
 
@@ -129,18 +133,26 @@ struct Snapshot {
     var natEnabled = false
 }
 
-func parseIfconfig() -> [String: String?] {   // name -> IPv4 (nil if none)
+struct IfInfo {
+    var inet: String?          // first IPv4 address, nil if none
+    var members: [String] = [] // bridge members
+}
+
+func parseIfconfig() -> [String: IfInfo] {
     let (_, out) = runProcess("/sbin/ifconfig", [])
-    var result: [String: String?] = [:]
+    var result: [String: IfInfo] = [:]
     var current: String?
     for line in out.split(separator: "\n", omittingEmptySubsequences: false) {
         if let first = line.first, first != "\t", first != " ", let colon = line.firstIndex(of: ":") {
             current = String(line[line.startIndex..<colon])
-            result[current!] = .some(nil)
+            result[current!] = IfInfo()
         } else if let name = current {
             let t = line.trimmingCharacters(in: .whitespaces)
-            if t.hasPrefix("inet "), result[name] == .some(nil) {
-                result[name] = String(t.split(separator: " ")[1])
+            let parts = t.split(separator: " ")
+            if t.hasPrefix("inet "), parts.count > 1, result[name]?.inet == nil {
+                result[name]?.inet = String(parts[1])
+            } else if t.hasPrefix("member: "), parts.count > 1 {
+                result[name]?.members.append(String(parts[1]))
             }
         }
     }
@@ -152,7 +164,7 @@ func takeSnapshot() -> Snapshot {
     let ifs = parseIfconfig()
 
     s.vpnCandidates = ifs.compactMap { (k, v) -> String? in
-        guard v != nil else { return nil }
+        guard v.inet != nil else { return nil }
         return ["ipsec", "ppp", "utun", "gif", "tun", "tap"].contains(where: { k.hasPrefix($0) }) ? k : nil
     }.sorted()
 
@@ -164,7 +176,21 @@ func takeSnapshot() -> Snapshot {
             if s.vpnCandidates.contains(name) { s.detectedVPN = name }
         }
     }
-    s.bridge = ifs.compactMap { (k, v) -> String? in (k.hasPrefix("bridge1") && v != nil) ? k : nil }.sorted().first
+
+    // Read the Internet Sharing config first: the sharing bridge is the one that has its devices as members
+    // (this avoids mistaking a VM bridge for it).
+    if let root = NSDictionary(contentsOfFile: "/Library/Preferences/SystemConfiguration/com.apple.nat.plist") as? [String: Any],
+       let nat = root["NAT"] as? [String: Any] {
+        s.natEnabled = (nat["Enabled"] as? Int ?? 0) == 1
+        s.natServiceID = nat["PrimaryService"] as? String
+        s.natDevices = nat["SharingDevices"] as? [String] ?? []
+        if let ap = nat["AirPort"] as? [String: Any] { s.natAirPort = (ap["Enabled"] as? Int ?? 0) == 1 }
+    }
+    let wanted = s.natDevices + (s.natAirPort ? ["ap1"] : [])
+    let bridges = ifs.filter { $0.key.hasPrefix("bridge1") && $0.value.inet != nil }.keys.sorted()
+    s.bridge = wanted.isEmpty
+        ? bridges.first
+        : bridges.first(where: { b in ifs[b]!.members.contains(where: { wanted.contains($0) }) })
 
     if let st = try? String(contentsOfFile: "/var/run/sharevpn.state", encoding: .utf8) {
         for line in st.split(separator: "\n") where line.hasPrefix("vpn=") {
@@ -177,74 +203,45 @@ func takeSnapshot() -> Snapshot {
        let all = (SCNetworkSetCopyCurrent(prefs).flatMap { SCNetworkSetCopyServices($0) as? [SCNetworkService] })
                  ?? (SCNetworkServiceCopyAll(prefs) as? [SCNetworkService]) {
         for svc in all {
-            guard SCNetworkServiceGetEnabled(svc),
-                  let id = SCNetworkServiceGetServiceID(svc) as String?,
+            guard let id = SCNetworkServiceGetServiceID(svc) as String?,
                   let name = SCNetworkServiceGetName(svc) as String?,
                   let iface = SCNetworkServiceGetInterface(svc),
                   let bsd = SCNetworkInterfaceGetBSDName(iface) as String? else { continue }
             let type = SCNetworkInterfaceGetInterfaceType(iface) as String?
             let wifi = type == (kSCNetworkInterfaceTypeIEEE80211 as String)
-            // Skip stale services (adapter not present now) and duplicates of the same device.
-            guard ifs[bsd] != nil, !s.services.contains(where: { $0.dev == bsd }) else { continue }
+            guard !s.services.contains(where: { $0.dev == bsd }) else { continue }
             s.services.append(NetService(id: id, name: name, dev: bsd, isWiFi: wifi))
         }
-    }
-
-    if let root = NSDictionary(contentsOfFile: "/Library/Preferences/SystemConfiguration/com.apple.nat.plist") as? [String: Any],
-       let nat = root["NAT"] as? [String: Any] {
-        s.natEnabled = (nat["Enabled"] as? Int ?? 0) == 1
-        s.natServiceID = nat["PrimaryService"] as? String
-        s.natDevices = nat["SharingDevices"] as? [String] ?? []
-        if let ap = nat["AirPort"] as? [String: Any] { s.natAirPort = (ap["Enabled"] as? Int ?? 0) == 1 }
     }
     return s
 }
 
 // MARK: - Model
 
+@MainActor
 final class Model: ObservableObject {
     @Published var snap = Snapshot()
-    @Published var upstreamID: String = UserDefaults.standard.string(forKey: "upstreamID") ?? ""
     @Published var vpnChoice: String = UserDefaults.standard.string(forKey: "vpnChoice") ?? "auto"
-    @Published var outputs: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "outputs") ?? [])
-    @Published var hotspot: Bool = UserDefaults.standard.bool(forKey: "hotspot")
     @Published var busy = false
     @Published var message = ""
-    private var initialised = false
 
-    var upstream: NetService? { snap.services.first { $0.id == upstreamID } }
-    var upstreamIsWiFi: Bool { upstream?.isWiFi ?? false }
-    var outputChoices: [NetService] { snap.services.filter { !$0.isWiFi && $0.id != upstreamID } }
+    var sourceService: NetService? { snap.services.first { $0.id == snap.natServiceID } }
+    var sourceIsWiFi: Bool { sourceService?.isWiFi ?? false }
+
+    func name(forDevice dev: String) -> String {
+        snap.services.first(where: { $0.dev == dev }).map { "\($0.name) (\(dev))" } ?? dev
+    }
 
     func refresh() {
-        DispatchQueue.global().async {
+        Task.detached {
             let s = takeSnapshot()
-            DispatchQueue.main.async {
+            await MainActor.run {
                 self.snap = s
-                if !self.initialised { self.initialise(from: s) }
+                if self.vpnChoice != "auto", self.vpnChoice != "direct", !s.vpnCandidates.contains(self.vpnChoice) {
+                    self.vpnChoice = "auto"
+                }
             }
         }
-    }
-
-    private func initialise(from s: Snapshot) {
-        initialised = true
-        let hasSaved = UserDefaults.standard.object(forKey: "upstreamID") != nil
-        if !hasSaved {
-            upstreamID = s.natServiceID ?? s.services.first(where: { $0.isWiFi })?.id ?? s.services.first?.id ?? ""
-            outputs = Set(s.natDevices)
-            hotspot = s.natAirPort
-        }
-        if upstream == nil { upstreamID = s.services.first?.id ?? "" }
-        if upstreamIsWiFi { hotspot = false }
-        if vpnChoice != "auto", vpnChoice != "direct", !s.vpnCandidates.contains(vpnChoice) { vpnChoice = "auto" }
-    }
-
-    private func save() {
-        let d = UserDefaults.standard
-        d.set(upstreamID, forKey: "upstreamID")
-        d.set(vpnChoice, forKey: "vpnChoice")
-        d.set(Array(outputs), forKey: "outputs")
-        d.set(hotspot, forKey: "hotspot")
     }
 
     func privileged(_ sub: String, env: [String: String], lang: Lang) {
@@ -258,7 +255,7 @@ final class Model: ObservableObject {
         let cmd = "\(envs) /bin/bash \(sq(script)) \(sub) 2>&1"
         let esc = cmd.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
         let osa = "do shell script \"\(esc)\" with administrator privileges"
-        DispatchQueue.global().async {
+        Task.detached {
             let (code, out) = runProcess("/usr/bin/osascript", ["-e", osa])
             var text = out.trimmingCharacters(in: .whitespacesAndNewlines)
             if code != 0 {
@@ -268,26 +265,22 @@ final class Model: ObservableObject {
                     text = text.replacingOccurrences(of: "execution error: ", with: "")
                 }
             }
-            DispatchQueue.main.async {
+            let finalText = text
+            await MainActor.run {
                 self.busy = false
-                self.message = text
+                self.message = finalText
                 self.refresh()
             }
         }
     }
 
     func apply(lang: Lang) {
-        guard let up = upstream else { return }
-        let devs = outputs.filter { d in outputChoices.contains(where: { $0.dev == d }) }
-        if devs.isEmpty && !(hotspot && !up.isWiFi) { message = tr("pick_output", lang); return }
-        save()
-        privileged("apply", env: [
-            "SOURCE_UUID": up.id, "SOURCE_DEV": up.dev, "SOURCE_NAME": up.name,
-            "SOURCE_IS_WIFI": up.isWiFi ? "1" : "0",
-            "DEVICES": devs.sorted().joined(separator: ","),
-            "WIFI": (hotspot && !up.isWiFi) ? "1" : "0",
-            "VPN_MODE": vpnChoice,
-        ], lang: lang)
+        UserDefaults.standard.set(vpnChoice, forKey: "vpnChoice")
+        privileged("on", env: ["VPN_MODE": vpnChoice], lang: lang)
+    }
+
+    func remove(lang: Lang) {
+        privileged("off", env: [:], lang: lang)
     }
 }
 
@@ -305,10 +298,21 @@ struct Row: View {
     }
 }
 
+struct PlainRow: View {
+    let label: String; let value: String
+    var body: some View {
+        HStack(alignment: .top) {
+            Text(label).foregroundStyle(.secondary)
+            Spacer()
+            Text(value).multilineTextAlignment(.trailing)
+        }
+    }
+}
+
 struct ContentView: View {
     @StateObject private var m = Model()
-    @AppStorage("lang") private var langRaw = Lang.en.rawValue
-    @State private var confirming = false
+    private static let defaultLang = (Locale.preferredLanguages.first ?? "").hasPrefix("fa") ? Lang.fa.rawValue : Lang.en.rawValue
+    @AppStorage("lang") private var langRaw = ContentView.defaultLang
     private var lang: Lang { Lang(rawValue: langRaw) ?? .en }
 
     var body: some View {
@@ -333,15 +337,17 @@ struct ContentView: View {
             .padding(.horizontal, 12).padding(.bottom, 12)
         }
         .environment(\.layoutDirection, lang == .fa ? .rightToLeft : .leftToRight)
-        .frame(minWidth: 600, minHeight: 720)
+        .frame(minWidth: 600, minHeight: 640)
         .onAppear { m.refresh() }
         .onReceive(Timer.publish(every: 5, on: .main, in: .common).autoconnect()) { _ in
             if !m.busy { m.refresh() }
         }
-        .alert(tr("confirm_apply_title", lang), isPresented: $confirming) {
-            Button(tr("apply", lang)) { m.apply(lang: lang) }
-            Button(tr("cancel", lang), role: .cancel) {}
-        } message: { Text(tr("confirm_apply", lang)) }
+    }
+
+    private var sharedToText: String {
+        var parts = m.snap.natDevices.map { m.name(forDevice: $0) }
+        if m.snap.natAirPort { parts.append(tr("hotspot", lang)) }
+        return parts.isEmpty ? tr("none", lang) : parts.joined(separator: "\n")
     }
 
     private var settings: some View {
@@ -360,12 +366,23 @@ struct ContentView: View {
                     }.padding(.top, 4)
                 }
 
-                GroupBox(label: Text(tr("source", lang)).font(.headline)) {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Picker(tr("upstream", lang), selection: $m.upstreamID) {
-                            ForEach(m.snap.services) { Text("\($0.name) (\($0.dev))").tag($0.id) }
+                GroupBox(label: Text(tr("sharing_box", lang)).font(.headline)) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        PlainRow(label: tr("source", lang),
+                                 value: m.sourceService.map { "\($0.name) (\($0.dev))" } ?? tr("unknown", lang))
+                        PlainRow(label: tr("shared_to", lang), value: sharedToText)
+                        if m.snap.natAirPort && m.sourceIsWiFi {
+                            Text(tr("hotspot_warn", lang)).font(.caption).foregroundStyle(.orange)
                         }
-                        .onChange(of: m.upstreamID) { if m.upstreamIsWiFi { m.hotspot = false } }
+                        Text(tr("sharing_note", lang)).font(.caption).foregroundStyle(.secondary)
+                        Button(tr("open_settings", lang)) {
+                            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Sharing-Settings.extension")!)
+                        }
+                    }.padding(.top, 4)
+                }
+
+                GroupBox(label: Text(tr("route_box", lang)).font(.headline)) {
+                    VStack(alignment: .leading, spacing: 10) {
                         Picker(tr("route", lang), selection: $m.vpnChoice) {
                             Text(tr("route_auto", lang)).tag("auto")
                             ForEach(m.snap.vpnCandidates, id: \.self) { Text("VPN: \($0)").tag($0) }
@@ -375,34 +392,12 @@ struct ContentView: View {
                     }.padding(.top, 4)
                 }
 
-                GroupBox(label: Text(tr("outputs", lang)).font(.headline)) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        if m.outputChoices.isEmpty { Text(tr("no_outputs", lang)).foregroundStyle(.secondary) }
-                        ForEach(m.outputChoices) { svc in
-                            Toggle("\(svc.name) (\(svc.dev))", isOn: Binding(
-                                get: { m.outputs.contains(svc.dev) },
-                                set: { on in if on { m.outputs.insert(svc.dev) } else { m.outputs.remove(svc.dev) } }))
-                        }
-                        Divider()
-                        Toggle(tr("hotspot", lang), isOn: $m.hotspot).disabled(m.upstreamIsWiFi)
-                        if m.upstreamIsWiFi {
-                            Text(tr("hotspot_warn", lang)).font(.caption).foregroundStyle(.orange)
-                        } else {
-                            Text(tr("hotspot_note", lang)).font(.caption).foregroundStyle(.secondary)
-                        }
-                    }.padding(.top, 4)
-                }
-
                 HStack {
-                    Button(tr("apply", lang)) { confirming = true }
+                    Button(tr("apply", lang)) { m.apply(lang: lang) }
                         .buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
-                    Button(tr("stop", lang)) { m.privileged("stop", env: [:], lang: lang) }
-                    Button(tr("restore", lang)) { m.privileged("restore", env: [:], lang: lang) }
+                    Button(tr("remove", lang)) { m.remove(lang: lang) }
                     if m.busy { ProgressView().controlSize(.small) }
                     Spacer()
-                    Button(tr("open_settings", lang)) {
-                        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Sharing-Settings.extension")!)
-                    }
                     Button(tr("refresh", lang)) { m.refresh() }
                 }
                 .disabled(m.busy)

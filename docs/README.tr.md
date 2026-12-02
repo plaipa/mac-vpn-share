@@ -4,16 +4,15 @@
 
 # macOS için Share VPN
 
-Mac'inizin **VPN**'ini küçük bir uygulamayla bir **PlayStation**, ağ kablosuyla (LAN) bağlı diğer bilgisayarlar veya Mac'in kendi Wi-Fi erişim noktasıyla paylaşın.
+Mac'inizin **İnternet Paylaşımı**'nı kullanan cihazları, örneğin bir **PlayStation**'ı, ağ kablosuyla (LAN) bağlı diğer bilgisayarları veya Mac'in kendi Wi-Fi erişim noktasını, Mac'in **VPN**'i üzerinden geçirin.
 
-macOS'in İnternet Paylaşımı normalde bağlı cihazlara Mac'in *fiziksel* bağlantısını verir, bu yüzden cihazlar VPN'i atlar. Share VPN bu cihazların trafiğini Mac'in VPN arayüzüne yönlendirir ve ayrıca İnternet Paylaşımı'nın kendisini (kaynak ve çıkışlar) de ayarlayabilir; böylece Sistem Ayarları'nda aramanız gerekmez.
+macOS'in İnternet Paylaşımı normalde bağlı cihazlara Mac'in *fiziksel* bağlantısını verir, bu yüzden cihazlar VPN'i atlar. Share VPN bu cihazların trafiğini Mac'in VPN arayüzüne yönlendirir.
 
 - İngilizce ve Farsça arayüz (sağdan sola düzenle)
-- **Fiziksel bağlantıyı** seçin (Wi-Fi, iPhone USB, Ethernet)
-- Paylaşılan trafiği **VPN** (otomatik algılanan veya seçtiğiniz arayüz) üzerinden ya da **doğrudan** gönderin
-- **Çıkışları** seçin: Ethernet / USB LAN adaptörleri ve Mac'in Wi-Fi erişim noktası
-- Tek tıkla **Kapat** ve **Özgün ayarları geri yükle** (İnternet Paylaşımı ayarlarınızın yedeği tutulur)
-- Sanal arayüz oluşturan her VPN ile çalışır: IKEv2, L2TP, WireGuard, OpenVPN (aşağıdaki uyumluluk tablosuna bakın)
+- VPN arayüzünü otomatik algılar, siz seçersiniz ya da paylaşılan trafiği **doğrudan** gönderirsiniz
+- Mevcut İnternet Paylaşımı kaynağını ve çıkışlarını gösterir (Sistem Ayarları'nda ayarlanır)
+- VPN yönlendirmesini uygulamak veya kaldırmak için tek tık
+- Sanal arayüz oluşturan her VPN ile çalışır: IKEv2, L2TP, WireGuard, OpenVPN (aşağıdaki tabloya bakın)
 
 ## Kurulum
 
@@ -41,16 +40,20 @@ bash build-release.sh    # evrensel derleme + dist/ içinde zip
 ## Kullanım
 
 1. Mac'te **VPN'inizi bağlayın** (tüm internet trafiğini taşımalıdır).
-2. **Share VPN**'i açın.
-3. **Physical connection** (fiziksel bağlantı) seçin, örneğin Wi-Fi veya iPhone USB.
-4. **Send shared traffic through** ayarını *VPN (auto-detect)*, belirli bir VPN arayüzü veya *Direct* yapın.
-5. **Çıkışları** işaretleyin: PlayStation'ınızın veya LAN'ınızın takılı olduğu adaptör ve/veya **Mac Wi-Fi hotspot**.
-6. **Apply**'a basın ve Mac parolanızı girin. İnternet Paylaşımı yeniden başlar ve birkaç saniye kesilir.
-7. PlayStation'da: kabloyu takın ve ağı **otomatik (DHCP)** yapın.
+2. *System Settings → General → Sharing → Internet Sharing* içinde paylaşımı açın ve **kaynağı** (örneğin Wi-Fi veya iPhone USB) ile **çıkışları** (PlayStation'ınızın veya LAN'ınızın takılı olduğu adaptör ve/veya Wi-Fi erişim noktası) seçin.
+3. **Share VPN**'i açın ve **Send shared traffic through** ayarını *VPN (auto-detect)*, belirli bir VPN arayüzü veya *Direct* yapın.
+4. **Apply**'a basın ve Mac parolanızı girin.
+5. PlayStation'da: kabloyu takın ve ağı **otomatik (DHCP)** yapın.
+
+Yeniden başlatmadan, VPN yeniden bağlandıktan veya İnternet Paylaşımı'nı değiştirdikten sonra yeniden **Apply**'a basın. **Remove VPN routing** paylaşılan cihazları doğrudan bağlantıya döndürür.
 
 ### Wi-Fi erişim noktası
 
-Mac'in Wi-Fi'ı aynı anda hem internet kaynağı hem de erişim noktası olamaz. Erişim noktasını kullanmak için fiziksel bağlantıyı **iPhone USB** (kablo) veya **Ethernet** yapın. Erişim noktasının adını ve parolasını bir kez *System Settings → General → Sharing → Internet Sharing* içinde ayarlayın; uygulama bunları korur ve yalnızca erişim noktasını açıp kapatır.
+Mac'in Wi-Fi erişim noktasını Sistem Ayarları'nda açarsanız, cihazları aynı köprüyü kullanır ve onlar da VPN'den geçer (test edilmedi). Mac'in Wi-Fi'ı aynı anda hem internet kaynağı hem de erişim noktası olamaz: kaynak olarak **iPhone USB** (kablo) veya **Ethernet** kullanın.
+
+### Uygulama neden kaynağı ve çıkışları değiştiremiyor?
+
+macOS, uygulamaların İnternet Paylaşımı servisini başlatmasına veya yeniden başlatmasına izin vermez (Sistem Bütünlüğü Koruması), bu yüzden onu yalnızca Sistem Ayarları kontrol edebilir. Share VPN orada ayarladığınızı gösterir ve yalnızca VPN yönlendirmesini yönetir.
 
 ## Nasıl çalışır
 
@@ -60,9 +63,7 @@ Mac'in Wi-Fi'ı aynı anda hem internet kaynağı hem de erişim noktası olamaz
 2. VPN arayüzünde NAT uygular (`nat on <vpn> … -> (<vpn>)`),
 3. TCP MSS değerini VPN'in MTU'suna göre sınırlar.
 
-İnternet Paylaşımı seçenekleri `PlistBuddy` ile `/Library/Preferences/SystemConfiguration/com.apple.nat.plist` dosyasına yazılır, ardından servis yeniden başlatılır. İlk seferde özgün dosyanız `/Library/Application Support/ShareVPN/` içine yedeklenir.
-
-pf kuralı **geçicidir**: yeniden başlatmada veya VPN yeniden bağlandığında kaybolur. Uygulamayı açıp yeniden **Apply**'a basın.
+Uygulama İnternet Paylaşımı ayarlarınızı asla düzenlemez; doğru köprüyü bulmak için yalnızca okur. Kural **geçicidir**: yeniden başlatmada veya VPN yeniden bağlandığında kaybolur. Uygulamayı açıp yeniden **Apply**'a basın.
 
 Yetki gerektiren işler [`share-vpn.sh`](../share-vpn.sh) içindedir (elle de kullanılabilir: `sudo bash share-vpn.sh status`).
 
@@ -76,22 +77,22 @@ Yetki gerektiren işler [`share-vpn.sh`](../share-vpn.sh) içindedir (elle de ku
 | OpenVPN | `utunN` | Çalışması beklenir, test edilmedi |
 | V2Box, Star VPN ve benzerleri | `utunN` | Yalnızca VPN/TUN modunda, proxy modunda değil |
 
-macOS 27'de (Apple Silicon) Wi-Fi kaynağı ve USB Ethernet çıkışıyla test edildi. Wi-Fi erişim noktası çıkışı ve Kapat/Geri yükle düğmeleri uygulanmıştır ama daha az test edilmiştir. Hata bildirimleri ve pull request'ler memnuniyetle karşılanır.
+macOS 27'de (Apple Silicon) Wi-Fi kaynağı ve USB Ethernet çıkışıyla test edildi. Wi-Fi erişim noktası istemcileri aynı köprüyü kullanır ama test edilmedi. Hata bildirimleri ve pull request'ler memnuniyetle karşılanır.
 
 ## Sınırlamalar ve notlar
 
 - **Geçici kural:** Yeniden başlatma veya VPN yeniden bağlanmasından sonra tekrar uygulayın.
-- **VPN düşerse paylaşılan cihazların interneti kesilir.** Trafikleri yalnızca VPN'e yönlendirildiği için gerçek IP'niz açığa çıkmaz.
+- **VPN düşerse paylaşılan cihazların interneti kesilmelidir.** Trafikleri yalnızca VPN arayüzüne yönlendirilir ve gerçek bağlantınıza düşmemesi gerekir, ancak bu her durumda doğrulanmadı. Bir kill switch olarak buna güvenmeyin.
 - **Yalnızca proxy kullanan uygulamalar** (HTTP/SOCKS, sanal arayüz yok) bu yöntemle paylaşılamaz.
 - **Split tunnel:** Otomatik algılama yalnızca varsayılan rotayı taşıyan VPN'i bulur. Bunun yerine arayüzü listeden elle seçin.
 - **PlayStation NAT türü**, birden çok NAT katmanı yüzünden büyük olasılıkla *Katı* (Tip 3) olur. Yavaşsa konsolun MTU değerini elle 1280 yapın.
-- **Belgelenmemiş ayarlar:** İnternet Paylaşımı yapılandırma dosyası herkese açık bir API değildir; gelecekteki macOS sürümleri onu değiştirebilir. Bir şey ters görünürse **Restore original settings**'i kullanın.
+- **İnternet Paylaşımı Sistem Ayarları'nda ayarlanır:** Güncel macOS'te uygulama kaynağını veya çıkışlarını değiştiremez ve yapılandırma dosyası herkese açık bir API değildir. Uygulama onu yalnızca okur.
 
 ## Kaldırma
 
-1. Uygulamayı açın ve **Restore original settings**'e basın.
+1. Uygulamayı açın ve **Remove VPN routing**'e basın.
 2. `/Applications/Share VPN.app`'i silin.
-3. İsteğe bağlı temizlik:
+3. İsteğe bağlı temizlik (kural yeniden başlatmada zaten kaybolur; eski sürümler ayarların yedeğini de tutuyordu):
 
    ```bash
    sudo pfctl -a "com.apple/260.VPNShare" -F all
@@ -101,6 +102,12 @@ macOS 27'de (Apple Silicon) Wi-Fi kaynağı ve USB Ethernet çıkışıyla test 
 ## Güvenlik
 
 Uygulama yönetici parolanızı ister ve macOS'in standart yetkilendirme penceresi üzerinden `share-vpn.sh`'i root olarak çalıştırır. Betik uygulama paketinin içindedir: uygulamayı yönetici olarak kurun ve diğer programların yazabildiği bir klasörde tutmayın. Çalıştırmadan önce betiği okuyun; kısadır.
+
+## Yasal bilgiler ve gizlilik
+
+- **Veri toplanmaz:** Uygulamada ağ kodu veya analiz yoktur. Yalnızca Mac'inizin ağ ayarlarını değiştirir ve okur.
+- **Sorumluluk size aittir:** Bazı ülkelerde ve ağlarda VPN kullanmak ve bağlantıyı diğer cihazlarla paylaşmak yasalar, VPN sağlayıcınızın şartları veya ağ kuralları tarafından kısıtlanmış olabilir. Bu proje bir VPN hizmeti sunmaz; yalnızca sizde zaten bulunan bir VPN bağlantısını paylaşır. Size uygulanan kurallara uymak sizin sorumluluğunuzdadır.
+- **Ticari markalar:** PlayStation, Sony Interactive Entertainment Inc.'in ticari markasıdır; macOS, Mac, iPhone ve Apple, Apple Inc.'in ticari markalarıdır; WireGuard, Jason A. Donenfeld'in tescilli ticari markası, OpenVPN ise OpenVPN Inc.'in tescilli ticari markasıdır. Yalnızca uyumluluğu anlatmak için kullanılmıştır. Bu proje bağımsızdır ve onlarla bağlantılı veya onlar tarafından onaylanmış değildir.
 
 ## Lisans
 

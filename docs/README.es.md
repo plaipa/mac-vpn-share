@@ -4,16 +4,15 @@
 
 # Share VPN para macOS
 
-Comparte la **VPN** de tu Mac con una **PlayStation**, otros equipos conectados por cable de red (LAN) o con el punto de acceso Wi-Fi del propio Mac, desde una pequeña app.
+Envía los dispositivos que usan **Compartir Internet** de tu Mac, como una **PlayStation**, otros equipos conectados por cable de red (LAN) o el punto de acceso Wi-Fi del propio Mac, a través de la **VPN** del Mac.
 
-La función Compartir Internet de macOS normalmente entrega al resto de dispositivos la conexión *física* del Mac, así que se saltan la VPN. Share VPN enruta esos dispositivos hacia la interfaz VPN del Mac y además puede configurar el propio Compartir Internet (origen y salidas), para que no tengas que buscar en Ajustes del Sistema.
+Compartir Internet de macOS normalmente entrega al resto de dispositivos la conexión *física* del Mac, así que se saltan la VPN. Share VPN enruta esos dispositivos hacia la interfaz VPN del Mac.
 
 - Interfaz en inglés y persa (con diseño de derecha a izquierda)
-- Elige la **conexión física** (Wi-Fi, iPhone USB, Ethernet)
-- Envía el tráfico compartido por la **VPN** (detectada automáticamente o una interfaz concreta) o **directamente**
-- Elige las **salidas**: adaptadores Ethernet/USB LAN y el punto de acceso Wi-Fi del Mac
-- **Apagar** y **Restaurar ajustes originales** con un clic (se guarda una copia de tus ajustes de Compartir Internet)
-- Funciona con cualquier VPN que cree una interfaz virtual: IKEv2, L2TP, WireGuard, OpenVPN (consulta la tabla de compatibilidad más abajo)
+- Detecta la interfaz VPN automáticamente, puedes elegir una o enviar el tráfico compartido **directamente**
+- Muestra el origen y las salidas actuales de Compartir Internet (se configuran en Ajustes del Sistema)
+- Un clic para aplicar o quitar el enrutamiento por VPN
+- Funciona con cualquier VPN que cree una interfaz virtual: IKEv2, L2TP, WireGuard, OpenVPN (consulta la tabla de abajo)
 
 ## Instalación
 
@@ -41,16 +40,20 @@ bash build-release.sh    # compilación universal + zip en dist/
 ## Uso
 
 1. **Conecta tu VPN** en el Mac (debe llevar todo el tráfico de Internet).
-2. Abre **Share VPN**.
-3. Elige la **Physical connection** (conexión física), por ejemplo Wi-Fi o iPhone USB.
-4. Pon **Send shared traffic through** en *VPN (auto-detect)*, una interfaz VPN concreta o *Direct*.
-5. Marca las **salidas**: el adaptador donde está conectada tu PlayStation o tu LAN, y/o el **Mac Wi-Fi hotspot**.
-6. Pulsa **Apply** e introduce la contraseña de tu Mac. Compartir Internet se reinicia y se interrumpe unos segundos.
-7. En la PlayStation: conecta el cable y pon la red en **automático (DHCP)**.
+2. En *System Settings → General → Sharing → Internet Sharing*, activa la función y elige el **origen** (por ejemplo Wi-Fi o iPhone USB) y las **salidas** (el adaptador donde está conectada tu PlayStation o tu LAN, y/o el punto de acceso Wi-Fi).
+3. Abre **Share VPN** y pon **Send shared traffic through** en *VPN (auto-detect)*, una interfaz VPN concreta o *Direct*.
+4. Pulsa **Apply** e introduce la contraseña de tu Mac.
+5. En la PlayStation: conecta el cable y pon la red en **automático (DHCP)**.
+
+Vuelve a pulsar **Apply** tras reiniciar, tras reconectar la VPN o tras cambiar Compartir Internet. **Remove VPN routing** devuelve los dispositivos compartidos a la conexión directa.
 
 ### Punto de acceso Wi-Fi
 
-El Wi-Fi del Mac no puede ser a la vez el origen de Internet y un punto de acceso. Para usar el punto de acceso, pon la conexión física en **iPhone USB** (cable) o **Ethernet**. Configura el nombre y la contraseña del punto de acceso una sola vez en *System Settings → General → Sharing → Internet Sharing*; la app los conserva y solo lo enciende o apaga.
+Si activas el punto de acceso Wi-Fi del Mac en Ajustes del Sistema, sus dispositivos usan el mismo puente y también se enrutan por la VPN (sin probar). El Wi-Fi del Mac no puede ser a la vez el origen de Internet y un punto de acceso: usa **iPhone USB** (cable) o **Ethernet** como origen.
+
+### ¿Por qué la app no puede cambiar el origen y las salidas?
+
+macOS no permite que las apps inicien o reinicien el servicio de Compartir Internet (Protección de Integridad del Sistema), así que solo Ajustes del Sistema puede controlarlo. Share VPN muestra lo que configuras allí y solo gestiona el enrutamiento por VPN.
 
 ## Cómo funciona
 
@@ -60,9 +63,7 @@ Compartir Internet crea un puente (`bridge100`) y hace NAT de sus clientes por l
 2. le hace NAT en la interfaz VPN (`nat on <vpn> … -> (<vpn>)`),
 3. ajusta el MSS de TCP al MTU de la VPN.
 
-Las opciones de Compartir Internet se escriben con `PlistBuddy` en `/Library/Preferences/SystemConfiguration/com.apple.nat.plist` y después se reinicia el servicio. La primera vez, tu archivo original se guarda en `/Library/Application Support/ShareVPN/`.
-
-La regla de pf es **temporal**: desaparece al reiniciar o al reconectar la VPN. Abre la app y pulsa **Apply** otra vez.
+La app nunca edita tus ajustes de Compartir Internet; solo los lee para encontrar el puente correcto. La regla es **temporal**: desaparece al reiniciar o al reconectar la VPN. Abre la app y pulsa **Apply** otra vez.
 
 El trabajo con privilegios está en [`share-vpn.sh`](../share-vpn.sh) (también se puede usar a mano: `sudo bash share-vpn.sh status`).
 
@@ -76,22 +77,22 @@ El trabajo con privilegios está en [`share-vpn.sh`](../share-vpn.sh) (también 
 | OpenVPN | `utunN` | Debería funcionar, sin probar |
 | V2Box, Star VPN y similares | `utunN` | Solo en modo VPN/TUN, no en modo proxy |
 
-Probado en macOS 27 (Apple Silicon) con origen Wi-Fi y salida Ethernet USB. La salida de punto de acceso Wi-Fi y los botones Apagar/Restaurar están implementados pero menos probados. Se agradecen informes y pull requests.
+Probado en macOS 27 (Apple Silicon) con origen Wi-Fi y salida Ethernet USB. Los clientes del punto de acceso Wi-Fi usan el mismo puente pero no se han probado. Se agradecen informes y pull requests.
 
 ## Limitaciones y notas
 
 - **Regla temporal:** vuelve a aplicarla tras reiniciar o reconectar la VPN.
-- **Si la VPN se cae, los dispositivos compartidos se quedan sin Internet.** Su tráfico solo se enruta hacia la VPN, así que tu IP real no queda expuesta.
+- **Si la VPN se cae, los dispositivos compartidos deberían quedarse sin Internet.** Su tráfico solo se enruta hacia la interfaz VPN, por lo que no debería volver a tu conexión real, pero no se ha verificado en todas las situaciones. No dependas de ello como kill switch.
 - **Apps solo proxy** (HTTP/SOCKS, sin interfaz virtual) no se pueden compartir de este modo.
 - **Split tunnel:** la detección automática solo encuentra una VPN que lleve la ruta por defecto. Elige la interfaz manualmente en la lista.
 - **El tipo de NAT de la PlayStation** probablemente será *Estricto* (Tipo 3) por las varias capas de NAT. Si va lenta, pon el MTU de la consola en 1280.
-- **Ajustes no documentados:** el archivo de configuración de Compartir Internet no es una API pública y futuras versiones de macOS podrían cambiarlo. Usa **Restore original settings** si algo parece raro.
+- **Compartir Internet se configura en Ajustes del Sistema:** en el macOS actual la app no puede cambiar su origen ni sus salidas, y su archivo de configuración no es una API pública. La app solo lo lee.
 
 ## Desinstalar
 
-1. Abre la app y pulsa **Restore original settings**.
+1. Abre la app y pulsa **Remove VPN routing**.
 2. Borra `/Applications/Share VPN.app`.
-3. Limpieza opcional:
+3. Limpieza opcional (la regla desaparece igualmente al reiniciar; versiones anteriores también guardaban una copia de los ajustes):
 
    ```bash
    sudo pfctl -a "com.apple/260.VPNShare" -F all
@@ -101,6 +102,12 @@ Probado en macOS 27 (Apple Silicon) con origen Wi-Fi y salida Ethernet USB. La s
 ## Seguridad
 
 La app te pide la contraseña de administrador y ejecuta `share-vpn.sh` como root mediante el diálogo de autorización estándar de macOS. El script está dentro del paquete de la app: instálala como administrador y no la guardes en una carpeta donde otros programas puedan escribir. Lee el script antes de ejecutarlo; es corto.
+
+## Aviso legal y privacidad
+
+- **Sin recopilación de datos:** la app no tiene código de red ni analítica. Solo cambia y lee los ajustes de red de tu Mac.
+- **Tu responsabilidad:** usar una VPN y compartir una conexión con otros dispositivos puede estar restringido por la ley, por las condiciones de tu proveedor de VPN o por las normas de tu red en algunos países y redes. Este proyecto no ofrece un servicio de VPN; solo comparte una conexión VPN que ya tienes. Eres responsable de cumplir las normas que te apliquen.
+- **Marcas comerciales:** PlayStation es una marca de Sony Interactive Entertainment Inc.; macOS, Mac, iPhone y Apple son marcas de Apple Inc.; WireGuard es una marca registrada de Jason A. Donenfeld; OpenVPN es una marca registrada de OpenVPN Inc. Se usan solo para describir la compatibilidad. Este proyecto es independiente y no está afiliado ni respaldado por ellas.
 
 ## Licencia
 

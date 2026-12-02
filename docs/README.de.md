@@ -4,16 +4,15 @@
 
 # Share VPN für macOS
 
-Teile das **VPN** deines Macs mit einer **PlayStation**, anderen Computern am Netzwerkkabel (LAN) oder dem WLAN-Hotspot des Macs – mit einer kleinen App.
+Leite Geräte, die die **Internetfreigabe** deines Macs nutzen, etwa eine **PlayStation**, andere Computer am Netzwerkkabel (LAN) oder den WLAN-Hotspot des Macs, über das **VPN** des Macs.
 
-Die Internetfreigabe von macOS gibt angeschlossenen Geräten normalerweise die *physische* Verbindung des Macs weiter, sodass sie das VPN umgehen. Share VPN leitet diese Geräte stattdessen in die VPN-Schnittstelle des Macs und kann auch die Internetfreigabe selbst konfigurieren (Quelle und Ausgänge), sodass du nicht in den Systemeinstellungen suchen musst.
+Die Internetfreigabe von macOS gibt angeschlossenen Geräten normalerweise die *physische* Verbindung des Macs weiter, sodass sie das VPN umgehen. Share VPN leitet den Verkehr dieser Geräte in die VPN-Schnittstelle des Macs.
 
 - Oberfläche auf Englisch und Persisch (mit Rechts-nach-links-Layout)
-- **Physische Verbindung** wählen (WLAN, iPhone USB, Ethernet)
-- Geteilten Datenverkehr über das **VPN** (automatisch erkannt oder gewählte Schnittstelle) oder **direkt** senden
-- **Ausgänge** wählen: Ethernet-/USB-LAN-Adapter und den WLAN-Hotspot des Macs
-- **Ausschalten** und **Ursprüngliche Einstellungen wiederherstellen** mit einem Klick (eine Sicherung deiner Internetfreigabe-Einstellungen bleibt erhalten)
-- Funktioniert mit jedem VPN, das eine virtuelle Schnittstelle erzeugt: IKEv2, L2TP, WireGuard, OpenVPN (siehe Kompatibilitätstabelle unten)
+- Erkennt die VPN-Schnittstelle automatisch, du wählst eine aus, oder sendest den geteilten Verkehr **direkt**
+- Zeigt Quelle und Ausgänge deiner aktuellen Internetfreigabe (in den Systemeinstellungen festgelegt)
+- Ein Klick zum Anwenden oder Entfernen der VPN-Weiterleitung
+- Funktioniert mit jedem VPN, das eine virtuelle Schnittstelle erzeugt: IKEv2, L2TP, WireGuard, OpenVPN (siehe Tabelle unten)
 
 ## Installation
 
@@ -41,16 +40,20 @@ bash build-release.sh    # Universal-Build + Zip in dist/
 ## Benutzung
 
 1. **Verbinde dein VPN** auf dem Mac (es sollte den gesamten Internetverkehr führen).
-2. Öffne **Share VPN**.
-3. Wähle die **Physical connection** (physische Verbindung), z. B. WLAN oder iPhone USB.
-4. Stelle **Send shared traffic through** auf *VPN (auto-detect)*, eine bestimmte VPN-Schnittstelle oder *Direct*.
-5. Hake die **Ausgänge** an: den Adapter, an dem PlayStation oder LAN hängt, und/oder den **Mac Wi-Fi hotspot**.
-6. Klicke auf **Apply** und gib dein Mac-Passwort ein. Die Internetfreigabe startet neu und ist für einige Sekunden unterbrochen.
-7. An der PlayStation: Kabel anschließen und das Netzwerk auf **automatisch (DHCP)** stellen.
+2. Schalte unter *System Settings → General → Sharing → Internet Sharing* die Freigabe ein und wähle die **Quelle** (z. B. WLAN oder iPhone USB) und die **Ausgänge** (den Adapter, an dem PlayStation oder LAN hängt, und/oder den WLAN-Hotspot).
+3. Öffne **Share VPN** und stelle **Send shared traffic through** auf *VPN (auto-detect)*, eine bestimmte VPN-Schnittstelle oder *Direct*.
+4. Klicke auf **Apply** und gib dein Mac-Passwort ein.
+5. An der PlayStation: Kabel anschließen und das Netzwerk auf **automatisch (DHCP)** stellen.
+
+Klicke nach einem Neustart, nach einer VPN-Neuverbindung oder nach einer Änderung der Internetfreigabe erneut auf **Apply**. **Remove VPN routing** schickt die geteilten Geräte zurück auf die direkte Verbindung.
 
 ### WLAN-Hotspot
 
-Das WLAN des Macs kann nicht gleichzeitig Internetquelle und Hotspot sein. Für den Hotspot setze die physische Verbindung auf **iPhone USB** (Kabel) oder **Ethernet**. Name und Passwort des Hotspots legst du einmalig unter *System Settings → General → Sharing → Internet Sharing* fest; die App behält sie und schaltet den Hotspot nur ein oder aus.
+Schaltest du den WLAN-Hotspot des Macs in den Systemeinstellungen ein, nutzen seine Geräte dieselbe Bridge und laufen ebenfalls über das VPN (ungetestet). Das WLAN des Macs kann nicht gleichzeitig Internetquelle und Hotspot sein: Nutze **iPhone USB** (Kabel) oder **Ethernet** als Quelle.
+
+### Warum kann die App Quelle und Ausgänge nicht ändern?
+
+macOS erlaubt Apps nicht, den Dienst der Internetfreigabe zu starten oder neu zu starten (System-Integritätsschutz), daher kann nur die Systemeinstellungen-App ihn steuern. Share VPN zeigt, was du dort einstellst, und verwaltet nur die VPN-Weiterleitung.
 
 ## So funktioniert es
 
@@ -60,9 +63,7 @@ Die Internetfreigabe erzeugt eine Bridge (`bridge100`) und führt für ihre Clie
 2. ihn auf der VPN-Schnittstelle per NAT umsetzt (`nat on <vpn> … -> (<vpn>)`),
 3. die TCP-MSS auf die MTU des VPNs begrenzt.
 
-Die Optionen der Internetfreigabe werden mit `PlistBuddy` in `/Library/Preferences/SystemConfiguration/com.apple.nat.plist` geschrieben, danach wird der Dienst neu gestartet. Beim ersten Mal wird deine Originaldatei in `/Library/Application Support/ShareVPN/` gesichert.
-
-Die pf-Regel ist **temporär**: Sie verschwindet beim Neustart oder wenn sich das VPN neu verbindet. Öffne die App und klicke erneut auf **Apply**.
+Die App ändert deine Einstellungen der Internetfreigabe nie; sie liest sie nur, um die richtige Bridge zu finden. Die Regel ist **temporär**: Sie verschwindet beim Neustart oder wenn sich das VPN neu verbindet. Öffne die App und klicke erneut auf **Apply**.
 
 Die privilegierte Arbeit steckt in [`share-vpn.sh`](../share-vpn.sh) (auch von Hand nutzbar: `sudo bash share-vpn.sh status`).
 
@@ -76,22 +77,22 @@ Die privilegierte Arbeit steckt in [`share-vpn.sh`](../share-vpn.sh) (auch von H
 | OpenVPN | `utunN` | Sollte funktionieren, ungetestet |
 | V2Box, Star VPN und ähnliche | `utunN` | Nur im VPN-/TUN-Modus, nicht im Proxy-Modus |
 
-Getestet unter macOS 27 (Apple Silicon) mit WLAN-Quelle und USB-Ethernet-Ausgang. WLAN-Hotspot-Ausgang und die Schaltflächen Ausschalten/Wiederherstellen sind implementiert, aber weniger getestet. Fehlerberichte und Pull Requests sind willkommen.
+Getestet unter macOS 27 (Apple Silicon) mit WLAN-Quelle und USB-Ethernet-Ausgang. Clients des WLAN-Hotspots nutzen dieselbe Bridge, sind aber ungetestet. Fehlerberichte und Pull Requests sind willkommen.
 
 ## Einschränkungen und Hinweise
 
 - **Temporäre Regel:** Nach einem Neustart oder einer VPN-Neuverbindung erneut anwenden.
-- **Fällt das VPN aus, verlieren geteilte Geräte das Internet.** Ihr Verkehr wird nur ins VPN geleitet, deine echte IP wird also nicht preisgegeben.
+- **Fällt das VPN aus, sollten geteilte Geräte das Internet verlieren.** Ihr Verkehr wird nur in die VPN-Schnittstelle geleitet und sollte nicht auf deine echte Verbindung zurückfallen, was aber nicht in jeder Situation überprüft ist. Verlass dich nicht darauf als Kill-Switch.
 - **Reine Proxy-Apps** (HTTP/SOCKS, ohne virtuelle Schnittstelle) lassen sich so nicht teilen.
 - **Split Tunnel:** Die automatische Erkennung findet nur ein VPN, das die Standardroute trägt. Wähle die Schnittstelle stattdessen manuell aus der Liste.
 - **Der NAT-Typ der PlayStation** wird wegen mehrerer NAT-Ebenen wahrscheinlich *Streng* (Typ 3) sein. Bei Langsamkeit stelle die MTU der Konsole manuell auf 1280.
-- **Undokumentierte Einstellungen:** Die Konfigurationsdatei der Internetfreigabe ist keine öffentliche API; künftige macOS-Versionen können sie ändern. Nutze **Restore original settings**, wenn etwas seltsam aussieht.
+- **Die Internetfreigabe wird in den Systemeinstellungen festgelegt:** Unter dem aktuellen macOS kann die App ihre Quelle oder Ausgänge nicht ändern, und ihre Konfigurationsdatei ist keine öffentliche API. Die App liest sie nur.
 
 ## Deinstallation
 
-1. Öffne die App und klicke auf **Restore original settings**.
+1. Öffne die App und klicke auf **Remove VPN routing**.
 2. Lösche `/Applications/Share VPN.app`.
-3. Optionale Bereinigung:
+3. Optionale Bereinigung (die Regel verschwindet beim Neustart ohnehin; ältere Versionen legten auch eine Sicherung der Einstellungen an):
 
    ```bash
    sudo pfctl -a "com.apple/260.VPNShare" -F all
@@ -101,6 +102,12 @@ Getestet unter macOS 27 (Apple Silicon) mit WLAN-Quelle und USB-Ethernet-Ausgang
 ## Sicherheit
 
 Die App fragt nach deinem Administratorpasswort und führt `share-vpn.sh` über den Standard-Autorisierungsdialog von macOS als root aus. Das Skript liegt im App-Paket: Installiere die App als Administrator und lege sie nicht in einem Ordner ab, in den andere Programme schreiben können. Lies das Skript vor der Ausführung; es ist kurz.
+
+## Rechtliches und Datenschutz
+
+- **Keine Datenerhebung:** Die App hat weder Netzwerkcode noch Analyse. Sie ändert und liest nur die Netzwerkeinstellungen deines Macs.
+- **Deine Verantwortung:** Die Nutzung eines VPNs und das Teilen einer Verbindung mit anderen Geräten kann in manchen Ländern und Netzwerken durch Gesetze, die Bedingungen deines VPN-Anbieters oder Netzwerkregeln eingeschränkt sein. Dieses Projekt bietet keinen VPN-Dienst an; es teilt nur eine VPN-Verbindung, die du bereits hast. Du bist selbst dafür verantwortlich, die für dich geltenden Regeln einzuhalten.
+- **Marken:** PlayStation ist eine Marke von Sony Interactive Entertainment Inc.; macOS, Mac, iPhone und Apple sind Marken von Apple Inc.; WireGuard ist eine eingetragene Marke von Jason A. Donenfeld; OpenVPN ist eine eingetragene Marke von OpenVPN Inc. Sie werden nur zur Beschreibung der Kompatibilität verwendet. Dieses Projekt ist unabhängig und weder mit ihnen verbunden noch von ihnen unterstützt.
 
 ## Lizenz
 
