@@ -2,7 +2,7 @@
 
 # Share VPN for macOS
 
-**English** | [فارسی](README.fa.md)
+**English** | [فارسی](docs/README.fa.md) | [中文](docs/README.zh-CN.md) | [Español](docs/README.es.md) | [हिन्दी](docs/README.hi.md) | [العربية](docs/README.ar.md) | [Français](docs/README.fr.md) | [Português](docs/README.pt-BR.md) | [Русский](docs/README.ru.md) | [日本語](docs/README.ja.md) | [Deutsch](docs/README.de.md) | [Türkçe](docs/README.tr.md)
 
 Share your Mac's **VPN** with a **PlayStation**, other computers on a LAN cable, or the Mac's own Wi-Fi hotspot, from one small app.
 
@@ -17,7 +17,7 @@ macOS Internet Sharing normally hands the Mac's *physical* connection to connect
 
 ## Install
 
-1. Download `Share-VPN-<version>.zip` from the [latest release](../../releases/latest) and unzip it.
+1. Download `Share-VPN-<version>.zip` from the [latest release](https://github.com/plaipa/mac-vpn-share/releases/latest) and unzip it.
 2. Drag **Share VPN.app** into `/Applications`.
 3. The first time, macOS will warn that the app is from an unidentified developer (it is ad-hoc signed, not notarized). Either **right-click the app → Open → Open**, or run:
 

@@ -1,10 +1,10 @@
 <div dir="rtl">
 
-<p align="center"><img src="assets/icon.png" width="128" alt="Share VPN icon"></p>
+<p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # اشتراک VPN برای macOS
 
-[English](README.md) | **فارسی**
+[English](../README.md) | **فارسی** | [中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
 VPN مک خود را با **پلی‌استیشن**، کامپیوترهای دیگر روی کابل شبکه (لن) یا **هات‌اسپات وای‌فای** خود مک به اشتراک بگذارید، فقط با یک اپ کوچک.
 
@@ -19,7 +19,7 @@ VPN مک خود را با **پلی‌استیشن**، کامپیوترهای د�
 
 ## نصب
 
-۱. فایل `Share-VPN-<version>.zip` را از [آخرین نسخه (Release)](../../releases/latest) دانلود و باز کنید.
+۱. فایل `Share-VPN-<version>.zip` را از [آخرین نسخه (Release)](https://github.com/plaipa/mac-vpn-share/releases/latest) دانلود و باز کنید.
 ۲. **Share VPN.app** را به پوشه `/Applications` بکشید.
 ۳. بار اول macOS هشدار «توسعه‌دهنده ناشناس» می‌دهد (اپ امضای ساده دارد و notarize نشده). یا **راست‌کلیک روی اپ ← Open ← Open** را بزنید، یا این دستور را اجرا کنید:
 
@@ -66,7 +66,7 @@ Internet Sharing یک بریج (`bridge100`) می‌سازد و کلاینت‌�
 
 قانون pf **موقت** است: با ری‌استارت مک یا وصل شدن دوباره VPN پاک می‌شود. اپ را باز کنید و دوباره **اعمال** را بزنید.
 
-کارهای نیازمند دسترسی ادمین در [`share-vpn.sh`](share-vpn.sh) است (با دست هم قابل استفاده: `sudo bash share-vpn.sh status`).
+کارهای نیازمند دسترسی ادمین در [`share-vpn.sh`](../share-vpn.sh) است (با دست هم قابل استفاده: `sudo bash share-vpn.sh status`).
 
 ## سازگاری
 
@@ -106,6 +106,6 @@ Internet Sharing یک بریج (`bridge100`) می‌سازد و کلاینت‌�
 
 ## لایسنس
 
-[MIT](LICENSE). بدون ضمانت: این اپ تنظیمات شبکه سیستم را عوض می‌کند، پس با مسئولیت خودتان استفاده کنید.
+[MIT](../LICENSE). بدون ضمانت: این اپ تنظیمات شبکه سیستم را عوض می‌کند، پس با مسئولیت خودتان استفاده کنید.
 
 </div>
