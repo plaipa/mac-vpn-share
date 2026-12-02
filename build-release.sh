@@ -14,7 +14,7 @@ for arch in arm64 x86_64; do
 done
 lipo -create "$B/ShareVPN-arm64" "$B/ShareVPN-x86_64" -o "$B/$APP/Contents/MacOS/ShareVPN"
 cp Info.plist "$B/$APP/Contents/Info.plist"
-cp share-vpn.sh "$B/$APP/Contents/Resources/"
+cp share-vpn.sh assets/AppIcon.icns "$B/$APP/Contents/Resources/"
 chmod 755 "$B/$APP/Contents/Resources/share-vpn.sh"
 codesign --force --deep -s - "$B/$APP" 2>/dev/null
 

@@ -1,5 +1,7 @@
 <div dir="rtl">
 
+<p align="center"><img src="assets/icon.png" width="128" alt="Share VPN icon"></p>
+
 # اشتراک VPN برای macOS
 
 [English](README.md) | **فارسی**

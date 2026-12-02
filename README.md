@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.png" width="128" alt="Share VPN icon"></p>
+
 # Share VPN for macOS
 
 **English** | [فارسی](README.fa.md)
