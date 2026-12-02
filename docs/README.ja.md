@@ -77,15 +77,16 @@ macOS はアプリがインターネット共有サービスを起動・再起�
 
 ## 互換性
 
-| VPN の種類 | 一般的なインターフェイス | 状態 |
-|---|---|---|
-| IKEv2 | `ipsec0` | テスト済み |
-| L2TP | `ppp0` | 動作するはず、未テスト |
-| WireGuard | `utunN` | 動作するはず、未テスト |
-| OpenVPN | `utunN` | 動作するはず、未テスト |
-| V2Box、Star VPN など | `utunN` | VPN/TUN モードのみ（プロキシモードは不可） |
+| VPN の種類 | 一般的なインターフェイス |
+|---|---|
+| IKEv2 | `ipsec0` |
+| L2TP | `ppp0` |
+| WireGuard | `utunN` |
+| OpenVPN | `utunN` |
 
-macOS 27（Apple シリコン）で、Wi-Fi を共有元、USB Ethernet を出力先としてテストしました。Mac の Wi-Fi ホットスポットに接続した機器でも動作を確認しています。不具合報告やプルリクエストを歓迎します。
+V2Box、Star VPN など: VPN/TUN モードのみ（プロキシモードは不可）
+
+不具合報告やプルリクエストを歓迎します。
 
 ## 制限事項と注意
 

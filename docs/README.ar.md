@@ -79,15 +79,16 @@ bash build-release.sh    # بناء شامل (universal) + ملف zip في dist/
 
 ## التوافق
 
-| نوع VPN | الواجهة المعتادة | الحالة |
-|---|---|---|
-| IKEv2 | `ipsec0` | تمت التجربة |
-| L2TP | `ppp0` | يُفترض أن يعمل، لم يُجرَّب |
-| WireGuard | `utunN` | يُفترض أن يعمل، لم يُجرَّب |
-| OpenVPN | `utunN` | يُفترض أن يعمل، لم يُجرَّب |
-| V2Box وStar VPN وما شابههما | `utunN` | فقط في وضع VPN/TUN وليس وضع البروكسي |
+| نوع VPN | الواجهة المعتادة |
+|---|---|
+| IKEv2 | `ipsec0` |
+| L2TP | `ppp0` |
+| WireGuard | `utunN` |
+| OpenVPN | `utunN` |
 
-جرى الاختبار على macOS 27 (Apple Silicon) بمصدر Wi-Fi ومخرج USB Ethernet. وتأكّد أيضاً أن أجهزة نقطة اتصال Wi-Fi الخاصة بالـ Mac تعمل. نرحّب بالبلاغات وطلبات الدمج (pull requests).
+V2Box وStar VPN وما شابههما: فقط في وضع VPN/TUN وليس وضع البروكسي
+
+نرحّب بالبلاغات وطلبات الدمج (pull requests).
 
 ## القيود وملاحظات
 

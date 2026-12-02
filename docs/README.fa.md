@@ -79,15 +79,16 @@ Internet Sharing یک بریج (`bridge100`) می‌سازد و کلاینت‌�
 
 ## سازگاری
 
-| نوع VPN | رابط معمول | وضعیت |
-|---|---|---|
-| IKEv2 | `ipsec0` | تست شده |
-| L2TP | `ppp0` | باید کار کند، تست نشده |
-| WireGuard | `utunN` | باید کار کند، تست نشده |
-| OpenVPN | `utunN` | باید کار کند، تست نشده |
-| V2Box، Star VPN و مشابه | `utunN` | فقط در حالت VPN/TUN، نه حالت پروکسی |
+| نوع VPN | رابط معمول |
+|---|---|
+| IKEv2 | `ipsec0` |
+| L2TP | `ppp0` |
+| WireGuard | `utunN` |
+| OpenVPN | `utunN` |
 
-تست‌شده روی macOS 27 (Apple Silicon) با منبع Wi-Fi و خروجی USB Ethernet. کار کردن دستگاه‌های روی هات‌اسپات وای‌فای مک هم تأیید شده است. گزارش مشکل و Pull Request خوش‌آمد است.
+V2Box، Star VPN و مشابه: فقط در حالت VPN/TUN، نه حالت پروکسی
+
+گزارش مشکل و Pull Request خوش‌آمد است.
 
 ## محدودیت‌ها و نکته‌ها
 

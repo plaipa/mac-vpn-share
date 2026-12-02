@@ -77,15 +77,16 @@ O trabalho privilegiado está em [`share-vpn.sh`](../share-vpn.sh) (também usá
 
 ## Compatibilidade
 
-| Tipo de VPN | Interface típica | Status |
-|---|---|---|
-| IKEv2 | `ipsec0` | Testado |
-| L2TP | `ppp0` | Deve funcionar, não testado |
-| WireGuard | `utunN` | Deve funcionar, não testado |
-| OpenVPN | `utunN` | Deve funcionar, não testado |
-| V2Box, Star VPN e similares | `utunN` | Só no modo VPN/TUN, não no modo proxy |
+| Tipo de VPN | Interface típica |
+|---|---|
+| IKEv2 | `ipsec0` |
+| L2TP | `ppp0` |
+| WireGuard | `utunN` |
+| OpenVPN | `utunN` |
 
-Testado no macOS 27 (Apple Silicon) com origem Wi-Fi e saída Ethernet USB. Também foi confirmado que os dispositivos no ponto de acesso Wi-Fi do Mac funcionam. Relatos de problemas e pull requests são bem-vindos.
+V2Box, Star VPN e similares: Só no modo VPN/TUN, não no modo proxy
+
+Relatos de problemas e pull requests são bem-vindos.
 
 ## Limitações e observações
 

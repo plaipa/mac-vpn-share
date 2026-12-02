@@ -77,15 +77,16 @@ Yetki gerektiren işler [`share-vpn.sh`](../share-vpn.sh) içindedir (elle de ku
 
 ## Uyumluluk
 
-| VPN türü | Tipik arayüz | Durum |
-|---|---|---|
-| IKEv2 | `ipsec0` | Test edildi |
-| L2TP | `ppp0` | Çalışması beklenir, test edilmedi |
-| WireGuard | `utunN` | Çalışması beklenir, test edilmedi |
-| OpenVPN | `utunN` | Çalışması beklenir, test edilmedi |
-| V2Box, Star VPN ve benzerleri | `utunN` | Yalnızca VPN/TUN modunda, proxy modunda değil |
+| VPN türü | Tipik arayüz |
+|---|---|
+| IKEv2 | `ipsec0` |
+| L2TP | `ppp0` |
+| WireGuard | `utunN` |
+| OpenVPN | `utunN` |
 
-macOS 27'de (Apple Silicon) Wi-Fi kaynağı ve USB Ethernet çıkışıyla test edildi. Mac'in Wi-Fi erişim noktasına bağlı cihazların da çalıştığı doğrulandı. Hata bildirimleri ve pull request'ler memnuniyetle karşılanır.
+V2Box, Star VPN ve benzerleri: Yalnızca VPN/TUN modunda, proxy modunda değil
+
+Hata bildirimleri ve pull request'ler memnuniyetle karşılanır.
 
 ## Sınırlamalar ve notlar
 

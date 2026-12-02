@@ -79,15 +79,16 @@ macOS 不允许应用启动或重启互联网共享服务（系统完整性保�
 
 ## 兼容性
 
-| VPN 类型 | 常见接口 | 状态 |
-|---|---|---|
-| IKEv2 | `ipsec0` | 已测试 |
-| L2TP | `ppp0` | 应该可用，未测试 |
-| WireGuard | `utunN` | 应该可用，未测试 |
-| OpenVPN | `utunN` | 应该可用，未测试 |
-| V2Box、Star VPN 等 | `utunN` | 仅限 VPN/TUN 模式，代理模式不行 |
+| VPN 类型 | 常见接口 |
+|---|---|
+| IKEv2 | `ipsec0` |
+| L2TP | `ppp0` |
+| WireGuard | `utunN` |
+| OpenVPN | `utunN` |
 
-已在 macOS 27（Apple 芯片）上测试：Wi-Fi 作为来源、USB 以太网作为输出。也已确认连接 Mac Wi-Fi 热点的设备可以正常使用。欢迎反馈问题和提交 Pull Request。
+V2Box、Star VPN 等: 仅限 VPN/TUN 模式，代理模式不行
+
+欢迎反馈问题和提交 Pull Request。
 
 ## 限制与说明
 
