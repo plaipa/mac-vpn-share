@@ -16,6 +16,12 @@ macOS का इंटरनेट शेयरिंग आम तौर पर
 - VPN रूटिंग लागू करने या हटाने के लिए एक क्लिक
 - उस हर VPN के साथ काम करता है जो वर्चुअल इंटरफ़ेस बनाता है: IKEv2, L2TP, WireGuard, OpenVPN (नीचे तालिका देखें)
 
+## वीडियो ट्यूटोरियल
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [90 सेकंड की सेटअप गाइड देखें (अंग्रेज़ी में, सबटाइटल के साथ)](https://youtu.be/yGxkIfRAlWg)
+
 ## इंस्टॉल
 
 1. [नवीनतम रिलीज़](https://github.com/plaipa/mac-vpn-share/releases/latest) खोलें, नीचे **Assets** तक जाएँ और `Share-VPN-<version>.dmg` डाउनलोड करें (एक `.zip` भी है)।

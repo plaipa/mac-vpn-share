@@ -16,6 +16,12 @@ macOS Internet Sharing normally hands the Mac's *physical* connection to connect
 - One click to apply or remove the VPN routing
 - Works with any VPN that creates a virtual interface: IKEv2, L2TP, WireGuard, OpenVPN (see the table below)
 
+## Video tutorial
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [Watch the 90-second setup guide (English, with captions)](https://youtu.be/yGxkIfRAlWg)
+
 ## Install
 
 1. Open the [latest release](https://github.com/plaipa/mac-vpn-share/releases/latest), scroll down to **Assets** and download `Share-VPN-<version>.dmg` (there is also a `.zip`).

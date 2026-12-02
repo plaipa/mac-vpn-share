@@ -16,6 +16,12 @@ Die Internetfreigabe von macOS gibt angeschlossenen Geräten normalerweise die *
 - Ein Klick zum Anwenden oder Entfernen der VPN-Weiterleitung
 - Funktioniert mit jedem VPN, das eine virtuelle Schnittstelle erzeugt: IKEv2, L2TP, WireGuard, OpenVPN (siehe Tabelle unten)
 
+## Video-Anleitung
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [Sieh dir die 90-Sekunden-Anleitung an (Englisch, mit Untertiteln)](https://youtu.be/yGxkIfRAlWg)
+
 ## Installation
 
 1. Öffne die [neueste Version](https://github.com/plaipa/mac-vpn-share/releases/latest), scrolle zu **Assets** und lade `Share-VPN-<version>.dmg` herunter (es gibt auch eine `.zip`).

@@ -18,6 +18,12 @@
 - نقرة واحدة لتطبيق مسار VPN أو إزالته
 - يعمل مع أي VPN ينشئ واجهة افتراضية: IKEv2 وL2TP وWireGuard وOpenVPN (انظر الجدول أدناه)
 
+## فيديو تعليمي
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [شاهد دليل الإعداد في 90 ثانية (بالإنجليزية مع ترجمة نصية)](https://youtu.be/yGxkIfRAlWg)
+
 ## التثبيت
 
 1. افتح [أحدث إصدار](https://github.com/plaipa/mac-vpn-share/releases/latest)، ومرّر إلى **Assets** ونزّل `Share-VPN-<version>.dmg` (يوجد أيضاً `.zip`).

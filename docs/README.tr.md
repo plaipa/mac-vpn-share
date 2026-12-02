@@ -16,6 +16,12 @@ macOS'in İnternet Paylaşımı normalde bağlı cihazlara Mac'in *fiziksel* ba�
 - VPN yönlendirmesini uygulamak veya kaldırmak için tek tık
 - Sanal arayüz oluşturan her VPN ile çalışır: IKEv2, L2TP, WireGuard, OpenVPN (aşağıdaki tabloya bakın)
 
+## Video eğitimi
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [90 saniyelik kurulum videosunu izleyin (İngilizce, altyazılı)](https://youtu.be/yGxkIfRAlWg)
+
 ## Kurulum
 
 1. [Son sürümü](https://github.com/plaipa/mac-vpn-share/releases/latest) açın, **Assets** bölümüne inin ve `Share-VPN-<version>.dmg` dosyasını indirin (bir `.zip` de var).

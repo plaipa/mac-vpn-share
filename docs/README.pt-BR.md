@@ -16,6 +16,12 @@ O Compartilhamento de Internet do macOS normalmente entrega aos dispositivos con
 - Um clique para aplicar ou remover o roteamento pela VPN
 - Funciona com qualquer VPN que crie uma interface virtual: IKEv2, L2TP, WireGuard, OpenVPN (veja a tabela abaixo)
 
+## Tutorial em vídeo
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [Assista ao guia de configuração de 90 segundos (em inglês, com legendas)](https://youtu.be/yGxkIfRAlWg)
+
 ## Instalação
 
 1. Abra a [versão mais recente](https://github.com/plaipa/mac-vpn-share/releases/latest), role até **Assets** e baixe `Share-VPN-<version>.dmg` (também há um `.zip`).

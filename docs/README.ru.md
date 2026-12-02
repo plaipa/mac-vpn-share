@@ -16,6 +16,12 @@
 - Один клик, чтобы применить или убрать маршрутизацию через VPN
 - Работает с любым VPN, создающим виртуальный интерфейс: IKEv2, L2TP, WireGuard, OpenVPN (см. таблицу ниже)
 
+## Видеоинструкция
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [Посмотрите 90-секундную инструкцию по настройке (на английском, с субтитрами)](https://youtu.be/yGxkIfRAlWg)
+
 ## Установка
 
 1. Откройте страницу [последнего релиза](https://github.com/plaipa/mac-vpn-share/releases/latest), прокрутите до **Assets** и скачайте `Share-VPN-<version>.dmg` (есть также `.zip`).

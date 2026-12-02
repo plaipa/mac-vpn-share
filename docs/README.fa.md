@@ -18,6 +18,12 @@
 - اعمال یا حذف مسیر VPN با یک کلیک
 - با هر VPN که رابط مجازی بسازد کار می‌کند: IKEv2، L2TP، WireGuard، OpenVPN (جدول زیر)
 
+## آموزش ویدیویی
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [ویدیوی ۹۰ ثانیه‌ای راه‌اندازی را ببینید (انگلیسی، با زیرنویس)](https://youtu.be/yGxkIfRAlWg)
+
 ## نصب
 
 ۱. صفحه [آخرین نسخه (Release)](https://github.com/plaipa/mac-vpn-share/releases/latest) را باز کنید، پایین‌تر در بخش **Assets** فایل `Share-VPN-<version>.dmg` را دانلود کنید (یک `.zip` هم هست).

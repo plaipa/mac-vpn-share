@@ -18,6 +18,12 @@ macOS 的“互联网共享”通常把 Mac 的*物理*网络连接分享给设�
 - 一键应用或移除 VPN 路由
 - 适用于任何会创建虚拟网络接口的 VPN：IKEv2、L2TP、WireGuard、OpenVPN（见下表）
 
+## 视频教程
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [观看 90 秒设置视频（英文，带字幕）](https://youtu.be/yGxkIfRAlWg)
+
 ## 安装
 
 1. 打开[最新发布](https://github.com/plaipa/mac-vpn-share/releases/latest)页面，向下滚动到 **Assets**，下载 `Share-VPN-<version>.dmg`（也有 `.zip`）。

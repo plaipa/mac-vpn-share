@@ -16,6 +16,12 @@ Compartir Internet de macOS normalmente entrega al resto de dispositivos la cone
 - Un clic para aplicar o quitar el enrutamiento por VPN
 - Funciona con cualquier VPN que cree una interfaz virtual: IKEv2, L2TP, WireGuard, OpenVPN (consulta la tabla de abajo)
 
+## Videotutorial
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [Mira la guía de configuración de 90 segundos (en inglés, con subtítulos)](https://youtu.be/yGxkIfRAlWg)
+
 ## Instalación
 
 1. Abre la [última versión](https://github.com/plaipa/mac-vpn-share/releases/latest), baja hasta **Assets** y descarga `Share-VPN-<version>.dmg` (también hay un `.zip`).

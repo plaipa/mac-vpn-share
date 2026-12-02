@@ -16,6 +16,12 @@ macOS の「インターネット共有」は通常、Mac の*物理*接続を�
 - ワンクリックで VPN ルーティングを適用または解除
 - 仮想インターフェイスを作る VPN ならどれでも利用可能：IKEv2、L2TP、WireGuard、OpenVPN（下の表を参照）
 
+## 動画チュートリアル
+
+<a href="https://youtu.be/yGxkIfRAlWg"><img src="https://img.youtube.com/vi/yGxkIfRAlWg/maxresdefault.jpg" width="640" alt="Share VPN video tutorial"></a>
+
+▶ [90 秒のセットアップ動画を見る（英語・字幕付き）](https://youtu.be/yGxkIfRAlWg)
+
 ## インストール
 
 1. [最新リリース](https://github.com/plaipa/mac-vpn-share/releases/latest)を開き、下にスクロールして **Assets** から `Share-VPN-<version>.dmg` をダウンロードします（`.zip` もあります）。
