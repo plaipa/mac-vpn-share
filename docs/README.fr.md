@@ -51,7 +51,7 @@ Cliquez de nouveau sur **Apply** après un redémarrage, une reconnexion du VPN 
 
 ### Point d'accès Wi-Fi
 
-Si vous activez le point d'accès Wi-Fi du Mac dans Réglages Système, ses appareils utilisent le même pont et passent aussi par le VPN (non testé). Le Wi-Fi du Mac ne peut pas être à la fois la source Internet et un point d'accès : utilisez **iPhone USB** (câble) ou **Ethernet** comme source.
+Si vous activez le point d'accès Wi-Fi du Mac dans Réglages Système, ses appareils utilisent le même pont et passent aussi par le VPN. Le Wi-Fi du Mac ne peut pas être à la fois la source Internet et un point d'accès : utilisez **iPhone USB** (câble) ou **Ethernet** comme source.
 
 ### Pourquoi l'app ne peut-elle pas changer la source et les sorties ?
 
@@ -79,7 +79,7 @@ Le travail privilégié se trouve dans [`share-vpn.sh`](../share-vpn.sh) (utilis
 | OpenVPN | `utunN` | Devrait fonctionner, non testé |
 | V2Box, Star VPN et similaires | `utunN` | Uniquement en mode VPN/TUN, pas en mode proxy |
 
-Testé sur macOS 27 (Apple Silicon) avec une source Wi-Fi et une sortie Ethernet USB. Les clients du point d'accès Wi-Fi utilisent le même pont mais n'ont pas été testés. Rapports de bugs et pull requests bienvenus.
+Testé sur macOS 27 (Apple Silicon) avec une source Wi-Fi et une sortie Ethernet USB. Le fonctionnement des appareils connectés au point d'accès Wi-Fi du Mac a aussi été confirmé. Rapports de bugs et pull requests bienvenus.
 
 ## Limites et remarques
 

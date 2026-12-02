@@ -51,7 +51,7 @@ Press **Apply** again after a reboot, after the VPN reconnects, or after you cha
 
 ### Wi-Fi hotspot
 
-If you turn on the Mac's Wi-Fi hotspot in System Settings, its devices use the same bridge and are routed through the VPN too (this is untested). The Mac's Wi-Fi can't be the internet source and a hotspot at the same time: use **iPhone USB** (cable) or **Ethernet** as the source.
+If you turn on the Mac's Wi-Fi hotspot in System Settings, its devices use the same bridge and are routed through the VPN too. The Mac's Wi-Fi can't be the internet source and a hotspot at the same time: use **iPhone USB** (cable) or **Ethernet** as the source.
 
 ### Why can't the app change the source and outputs?
 
@@ -79,7 +79,7 @@ The privileged work is in [`share-vpn.sh`](share-vpn.sh) (also usable by hand: `
 | OpenVPN | `utunN` | Should work, untested |
 | V2Box, Star VPN and similar | `utunN` | Only in VPN/TUN mode, not in proxy mode |
 
-Tested on macOS 27 (Apple Silicon) with a Wi-Fi source and a USB Ethernet output. Wi-Fi hotspot clients use the same bridge but are untested. Reports and pull requests are welcome.
+Tested on macOS 27 (Apple Silicon) with a Wi-Fi source and a USB Ethernet output. Devices on the Mac's Wi-Fi hotspot have also been confirmed to work. Reports and pull requests are welcome.
 
 ## Limitations and notes
 

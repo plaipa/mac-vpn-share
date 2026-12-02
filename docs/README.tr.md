@@ -51,7 +51,7 @@ Yeniden başlatmadan, VPN yeniden bağlandıktan veya İnternet Paylaşımı'nı
 
 ### Wi-Fi erişim noktası
 
-Mac'in Wi-Fi erişim noktasını Sistem Ayarları'nda açarsanız, cihazları aynı köprüyü kullanır ve onlar da VPN'den geçer (test edilmedi). Mac'in Wi-Fi'ı aynı anda hem internet kaynağı hem de erişim noktası olamaz: kaynak olarak **iPhone USB** (kablo) veya **Ethernet** kullanın.
+Mac'in Wi-Fi erişim noktasını Sistem Ayarları'nda açarsanız, cihazları aynı köprüyü kullanır ve onlar da VPN'den geçer. Mac'in Wi-Fi'ı aynı anda hem internet kaynağı hem de erişim noktası olamaz: kaynak olarak **iPhone USB** (kablo) veya **Ethernet** kullanın.
 
 ### Uygulama neden kaynağı ve çıkışları değiştiremiyor?
 
@@ -79,7 +79,7 @@ Yetki gerektiren işler [`share-vpn.sh`](../share-vpn.sh) içindedir (elle de ku
 | OpenVPN | `utunN` | Çalışması beklenir, test edilmedi |
 | V2Box, Star VPN ve benzerleri | `utunN` | Yalnızca VPN/TUN modunda, proxy modunda değil |
 
-macOS 27'de (Apple Silicon) Wi-Fi kaynağı ve USB Ethernet çıkışıyla test edildi. Wi-Fi erişim noktası istemcileri aynı köprüyü kullanır ama test edilmedi. Hata bildirimleri ve pull request'ler memnuniyetle karşılanır.
+macOS 27'de (Apple Silicon) Wi-Fi kaynağı ve USB Ethernet çıkışıyla test edildi. Mac'in Wi-Fi erişim noktasına bağlı cihazların da çalıştığı doğrulandı. Hata bildirimleri ve pull request'ler memnuniyetle karşılanır.
 
 ## Sınırlamalar ve notlar
 

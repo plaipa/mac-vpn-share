@@ -51,7 +51,7 @@ Klicke nach einem Neustart, nach einer VPN-Neuverbindung oder nach einer Änderu
 
 ### WLAN-Hotspot
 
-Schaltest du den WLAN-Hotspot des Macs in den Systemeinstellungen ein, nutzen seine Geräte dieselbe Bridge und laufen ebenfalls über das VPN (ungetestet). Das WLAN des Macs kann nicht gleichzeitig Internetquelle und Hotspot sein: Nutze **iPhone USB** (Kabel) oder **Ethernet** als Quelle.
+Schaltest du den WLAN-Hotspot des Macs in den Systemeinstellungen ein, nutzen seine Geräte dieselbe Bridge und laufen ebenfalls über das VPN. Das WLAN des Macs kann nicht gleichzeitig Internetquelle und Hotspot sein: Nutze **iPhone USB** (Kabel) oder **Ethernet** als Quelle.
 
 ### Warum kann die App Quelle und Ausgänge nicht ändern?
 
@@ -79,7 +79,7 @@ Die privilegierte Arbeit steckt in [`share-vpn.sh`](../share-vpn.sh) (auch von H
 | OpenVPN | `utunN` | Sollte funktionieren, ungetestet |
 | V2Box, Star VPN und ähnliche | `utunN` | Nur im VPN-/TUN-Modus, nicht im Proxy-Modus |
 
-Getestet unter macOS 27 (Apple Silicon) mit WLAN-Quelle und USB-Ethernet-Ausgang. Clients des WLAN-Hotspots nutzen dieselbe Bridge, sind aber ungetestet. Fehlerberichte und Pull Requests sind willkommen.
+Getestet unter macOS 27 (Apple Silicon) mit WLAN-Quelle und USB-Ethernet-Ausgang. Auch Geräte am WLAN-Hotspot des Macs funktionieren nachweislich. Fehlerberichte und Pull Requests sind willkommen.
 
 ## Einschränkungen und Hinweise
 

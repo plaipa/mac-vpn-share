@@ -53,7 +53,7 @@ bash build-release.sh    # 通用二进制构建，zip 输出到 dist/
 
 ### Wi-Fi 热点
 
-如果你在系统设置中打开 Mac 的 Wi-Fi 热点，它的设备也使用同一个网桥，同样会走 VPN（未测试）。Mac 的 Wi-Fi 不能同时既是上网来源又是热点：请把来源设为 **iPhone USB**（数据线）或**以太网**。
+如果你在系统设置中打开 Mac 的 Wi-Fi 热点，它的设备也使用同一个网桥，同样会走 VPN。Mac 的 Wi-Fi 不能同时既是上网来源又是热点：请把来源设为 **iPhone USB**（数据线）或**以太网**。
 
 ### 为什么应用不能更改来源和输出？
 
@@ -81,7 +81,7 @@ macOS 不允许应用启动或重启互联网共享服务（系统完整性保�
 | OpenVPN | `utunN` | 应该可用，未测试 |
 | V2Box、Star VPN 等 | `utunN` | 仅限 VPN/TUN 模式，代理模式不行 |
 
-已在 macOS 27（Apple 芯片）上测试：Wi-Fi 作为来源、USB 以太网作为输出。Wi-Fi 热点的客户端使用同一个网桥，但未测试。欢迎反馈问题和提交 Pull Request。
+已在 macOS 27（Apple 芯片）上测试：Wi-Fi 作为来源、USB 以太网作为输出。也已确认连接 Mac Wi-Fi 热点的设备可以正常使用。欢迎反馈问题和提交 Pull Request。
 
 ## 限制与说明
 
