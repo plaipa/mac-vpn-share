@@ -4,6 +4,8 @@
 
 # Share VPN for macOS
 
+[English](../README.md) | [فارسی](README.fa.md) | **中文** | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
+
 让使用 Mac「互联网共享」的设备，例如 **PlayStation**、通过网线连接的其他电脑（局域网）或 Mac 自己的 Wi-Fi 热点，经由 Mac 的 **VPN** 上网。
 
 macOS 的“互联网共享”通常把 Mac 的*物理*网络连接分享给设备，所以这些设备会绕过 VPN。Share VPN 会把这些设备的流量导入 Mac 的 VPN 接口。

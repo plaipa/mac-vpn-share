@@ -4,6 +4,8 @@
 
 # اشتراک VPN برای macOS
 
+[English](../README.md) | **فارسی** | [中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
+
 دستگاه‌هایی را که از **Internet Sharing** مک استفاده می‌کنند، مثل **پلی‌استیشن**، کامپیوترهای دیگر روی کابل شبکه (لن) یا هات‌اسپات وای‌فای خود مک، از **VPN** مک عبور دهید.
 
 قابلیت Internet Sharing در macOS معمولاً اتصال *فیزیکی* مک را به دستگاه‌های وصل‌شده می‌دهد و آن‌ها از VPN رد نمی‌شوند. Share VPN ترافیک آن‌ها را به رابط VPN مک هدایت می‌کند.

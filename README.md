@@ -2,6 +2,8 @@
 
 # Share VPN for macOS
 
+**English** | [فارسی](docs/README.fa.md) | [中文](docs/README.zh-CN.md) | [Español](docs/README.es.md) | [हिन्दी](docs/README.hi.md) | [العربية](docs/README.ar.md) | [Français](docs/README.fr.md) | [Português](docs/README.pt-BR.md) | [Русский](docs/README.ru.md) | [日本語](docs/README.ja.md) | [Deutsch](docs/README.de.md) | [Türkçe](docs/README.tr.md)
+
 Send the devices that use your Mac's **Internet Sharing**, such as a **PlayStation**, other computers on a LAN cable, or the Mac's own Wi-Fi hotspot, through your Mac's **VPN**.
 
 macOS Internet Sharing normally hands the Mac's *physical* connection to connected devices, so they skip the VPN. Share VPN routes those devices into the Mac's VPN interface instead.
