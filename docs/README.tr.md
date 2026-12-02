@@ -1,5 +1,7 @@
 [English](../README.md) | [فارسی](README.fa.md) | [中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | **Türkçe**
 
+**⬇ [macOS için indir (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 <p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # macOS için Share VPN
@@ -16,8 +18,8 @@ macOS'in İnternet Paylaşımı normalde bağlı cihazlara Mac'in *fiziksel* ba�
 
 ## Kurulum
 
-1. [Son sürümden](https://github.com/plaipa/mac-vpn-share/releases/latest) `Share-VPN-<version>.zip` dosyasını indirip açın.
-2. **Share VPN.app**'i `/Applications` klasörüne sürükleyin.
+1. [Son sürümü](https://github.com/plaipa/mac-vpn-share/releases/latest) açın, **Assets** bölümüne inin ve `Share-VPN-<version>.dmg` dosyasını indirin (bir `.zip` de var).
+2. Disk görüntüsünü açın ve **Share VPN.app**'i yanında görünen **Applications** klasörüne sürükleyin.
 3. İlk açılışta macOS kimliği belirsiz geliştirici uyarısı verir (uygulama ad hoc imzalıdır, noter onaylı değildir). **Uygulamaya sağ tıklayın → Aç → Aç** deyin veya şunu çalıştırın:
 
    ```bash

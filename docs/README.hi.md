@@ -1,5 +1,7 @@
 [English](../README.md) | [فارسی](README.fa.md) | [中文](README.zh-CN.md) | [Español](README.es.md) | **हिन्दी** | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
+**⬇ [macOS के लिए डाउनलोड करें (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 <p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # macOS के लिए Share VPN
@@ -16,8 +18,8 @@ macOS का इंटरनेट शेयरिंग आम तौर पर
 
 ## इंस्टॉल
 
-1. [नवीनतम रिलीज़](https://github.com/plaipa/mac-vpn-share/releases/latest) से `Share-VPN-<version>.zip` डाउनलोड करें और खोलें।
-2. **Share VPN.app** को `/Applications` में खींचकर डालें।
+1. [नवीनतम रिलीज़](https://github.com/plaipa/mac-vpn-share/releases/latest) खोलें, नीचे **Assets** तक जाएँ और `Share-VPN-<version>.dmg` डाउनलोड करें (एक `.zip` भी है)।
+2. डिस्क इमेज खोलें और **Share VPN.app** को उसके बगल में दिख रहे **Applications** फ़ोल्डर पर खींचें।
 3. पहली बार macOS "अज्ञात डेवलपर" की चेतावनी देगा (ऐप पर ad hoc हस्ताक्षर है, नोटराइज़ नहीं है)। **ऐप पर राइट-क्लिक करें → Open → Open**, या यह चलाएँ:
 
    ```bash

@@ -2,6 +2,8 @@
 
 [English](../README.md) | [فارسی](README.fa.md) | [中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | **العربية** | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
+**⬇ [تنزيل لنظام macOS (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 <p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # Share VPN لنظام macOS
@@ -18,8 +20,8 @@
 
 ## التثبيت
 
-1. نزّل `Share-VPN-<version>.zip` من [أحدث إصدار](https://github.com/plaipa/mac-vpn-share/releases/latest) وفُكّ ضغطه.
-2. اسحب **Share VPN.app** إلى `/Applications`.
+1. افتح [أحدث إصدار](https://github.com/plaipa/mac-vpn-share/releases/latest)، ومرّر إلى **Assets** ونزّل `Share-VPN-<version>.dmg` (يوجد أيضاً `.zip`).
+2. افتح صورة القرص واسحب **Share VPN.app** إلى مجلد **Applications** الظاهر بجانبه.
 3. في أول تشغيل سيحذّرك macOS من مطوّر غير معرَّف (التطبيق موقَّع توقيعاً مؤقتاً وغير موثَّق). انقر **بزر الفأرة الأيمن على التطبيق ← Open ← Open**، أو نفّذ:
 
    ```bash

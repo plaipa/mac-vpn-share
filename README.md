@@ -4,6 +4,8 @@
 
 **English** | [فارسی](docs/README.fa.md) | [中文](docs/README.zh-CN.md) | [Español](docs/README.es.md) | [हिन्दी](docs/README.hi.md) | [العربية](docs/README.ar.md) | [Français](docs/README.fr.md) | [Português](docs/README.pt-BR.md) | [Русский](docs/README.ru.md) | [日本語](docs/README.ja.md) | [Deutsch](docs/README.de.md) | [Türkçe](docs/README.tr.md)
 
+**⬇ [Download for macOS (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 Send the devices that use your Mac's **Internet Sharing**, such as a **PlayStation**, other computers on a LAN cable, or the Mac's own Wi-Fi hotspot, through your Mac's **VPN**.
 
 macOS Internet Sharing normally hands the Mac's *physical* connection to connected devices, so they skip the VPN. Share VPN routes those devices into the Mac's VPN interface instead.
@@ -16,8 +18,8 @@ macOS Internet Sharing normally hands the Mac's *physical* connection to connect
 
 ## Install
 
-1. Download `Share-VPN-<version>.zip` from the [latest release](https://github.com/plaipa/mac-vpn-share/releases/latest) and unzip it.
-2. Drag **Share VPN.app** into `/Applications`.
+1. Open the [latest release](https://github.com/plaipa/mac-vpn-share/releases/latest), scroll down to **Assets** and download `Share-VPN-<version>.dmg` (there is also a `.zip`).
+2. Open the disk image and drag **Share VPN.app** onto the **Applications** folder shown next to it.
 3. The first time, macOS will warn that the app is from an unidentified developer (it is ad-hoc signed, not notarized). Either **right-click the app → Open → Open**, or run:
 
    ```bash

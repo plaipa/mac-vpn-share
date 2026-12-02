@@ -1,5 +1,7 @@
 [English](../README.md) | [فارسی](README.fa.md) | [中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | **日本語** | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
+**⬇ [macOS 用をダウンロード (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 <p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # Share VPN for macOS
@@ -16,8 +18,8 @@ macOS の「インターネット共有」は通常、Mac の*物理*接続を�
 
 ## インストール
 
-1. [最新リリース](https://github.com/plaipa/mac-vpn-share/releases/latest)から `Share-VPN-<version>.zip` をダウンロードして展開します。
-2. **Share VPN.app** を `/Applications` にドラッグします。
+1. [最新リリース](https://github.com/plaipa/mac-vpn-share/releases/latest)を開き、下にスクロールして **Assets** から `Share-VPN-<version>.dmg` をダウンロードします（`.zip` もあります）。
+2. ディスクイメージを開き、**Share VPN.app** を隣に表示される **Applications** フォルダにドラッグします。
 3. 初回は macOS が「開発元を確認できない」と警告します（アドホック署名で、公証はされていません）。アプリを**右クリック → 開く → 開く**、または次を実行してください：
 
    ```bash

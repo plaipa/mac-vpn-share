@@ -1,5 +1,7 @@
 [English](../README.md) | [فارسی](README.fa.md) | [中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | **Русский** | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
+**⬇ [Скачать для macOS (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 <p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # Share VPN для macOS
@@ -16,8 +18,8 @@
 
 ## Установка
 
-1. Скачайте `Share-VPN-<version>.zip` со страницы [последнего релиза](https://github.com/plaipa/mac-vpn-share/releases/latest) и распакуйте.
-2. Перетащите **Share VPN.app** в `/Applications`.
+1. Откройте страницу [последнего релиза](https://github.com/plaipa/mac-vpn-share/releases/latest), прокрутите до **Assets** и скачайте `Share-VPN-<version>.dmg` (есть также `.zip`).
+2. Откройте образ диска и перетащите **Share VPN.app** на папку **Applications** рядом.
 3. При первом запуске macOS предупредит о неопознанном разработчике (приложение подписано ad hoc и не нотаризовано). Нажмите **правой кнопкой на приложении → Открыть → Открыть** или выполните:
 
    ```bash

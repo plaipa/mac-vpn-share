@@ -1,5 +1,7 @@
 [English](../README.md) | [فارسی](README.fa.md) | [中文](README.zh-CN.md) | **Español** | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
+**⬇ [Descargar para macOS (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 <p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # Share VPN para macOS
@@ -16,8 +18,8 @@ Compartir Internet de macOS normalmente entrega al resto de dispositivos la cone
 
 ## Instalación
 
-1. Descarga `Share-VPN-<version>.zip` desde la [última versión](https://github.com/plaipa/mac-vpn-share/releases/latest) y descomprímelo.
-2. Arrastra **Share VPN.app** a `/Applications`.
+1. Abre la [última versión](https://github.com/plaipa/mac-vpn-share/releases/latest), baja hasta **Assets** y descarga `Share-VPN-<version>.dmg` (también hay un `.zip`).
+2. Abre la imagen de disco y arrastra **Share VPN.app** a la carpeta **Applications** que aparece al lado.
 3. La primera vez, macOS avisará de que la app es de un desarrollador no identificado (tiene firma ad hoc, no está notarizada). Haz **clic derecho en la app → Abrir → Abrir**, o ejecuta:
 
    ```bash

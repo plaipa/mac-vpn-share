@@ -1,5 +1,7 @@
 [English](../README.md) | [فارسی](README.fa.md) | **中文** | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
+**⬇ [下载 macOS 版 (.dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 <p align="center"><img src="../assets/icon.png" width="128" alt="Share VPN icon"></p>
 
 # Share VPN for macOS
@@ -18,8 +20,8 @@ macOS 的“互联网共享”通常把 Mac 的*物理*网络连接分享给设�
 
 ## 安装
 
-1. 从[最新发布](https://github.com/plaipa/mac-vpn-share/releases/latest)下载 `Share-VPN-<version>.zip` 并解压。
-2. 把 **Share VPN.app** 拖进 `/Applications`。
+1. 打开[最新发布](https://github.com/plaipa/mac-vpn-share/releases/latest)页面，向下滚动到 **Assets**，下载 `Share-VPN-<version>.dmg`（也有 `.zip`）。
+2. 打开磁盘映像，把 **Share VPN.app** 拖到旁边的 **Applications**（应用程序）文件夹。
 3. 首次打开时，macOS 会提示“无法验证开发者”（应用使用临时签名，未经公证）。请**右键点击应用 → 打开 → 打开**，或运行：
 
    ```bash

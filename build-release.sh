@@ -19,8 +19,16 @@ chmod 755 "$B/$APP/Contents/Resources/share-vpn.sh"
 codesign --force --deep -s - "$B/$APP" 2>/dev/null
 
 ZIP="dist/Share-VPN-$VERSION.zip"
-rm -f "$ZIP"
+DMG="dist/Share-VPN-$VERSION.dmg"
+rm -f "$ZIP" "$DMG"
 ditto -c -k --keepParent "$B/$APP" "$ZIP"
-rm -rf "$B"
-echo "Built $ZIP"
-shasum -a 256 "$ZIP"
+
+# Disk image with the app and an Applications shortcut (drag the app onto it)
+STAGE=$(mktemp -d)
+cp -R "$B/$APP" "$STAGE/"
+ln -s /Applications "$STAGE/Applications"
+hdiutil create -quiet -volname "Share VPN" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+rm -rf "$STAGE" "$B"
+
+echo "Built $ZIP and $DMG"
+shasum -a 256 "$ZIP" "$DMG"

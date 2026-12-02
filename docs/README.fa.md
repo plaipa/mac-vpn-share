@@ -6,6 +6,8 @@
 
 [English](../README.md) | **فارسی** | [中文](README.zh-CN.md) | [Español](README.es.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Türkçe](README.tr.md)
 
+**⬇ [دانلود برای macOS (فایل dmg)](https://github.com/plaipa/mac-vpn-share/releases/latest)**
+
 دستگاه‌هایی را که از **Internet Sharing** مک استفاده می‌کنند، مثل **پلی‌استیشن**، کامپیوترهای دیگر روی کابل شبکه (لن) یا هات‌اسپات وای‌فای خود مک، از **VPN** مک عبور دهید.
 
 قابلیت Internet Sharing در macOS معمولاً اتصال *فیزیکی* مک را به دستگاه‌های وصل‌شده می‌دهد و آن‌ها از VPN رد نمی‌شوند. Share VPN ترافیک آن‌ها را به رابط VPN مک هدایت می‌کند.
@@ -18,8 +20,8 @@
 
 ## نصب
 
-۱. فایل `Share-VPN-<version>.zip` را از [آخرین نسخه (Release)](https://github.com/plaipa/mac-vpn-share/releases/latest) دانلود و باز کنید.
-۲. **Share VPN.app** را به پوشه `/Applications` بکشید.
+۱. صفحه [آخرین نسخه (Release)](https://github.com/plaipa/mac-vpn-share/releases/latest) را باز کنید، پایین‌تر در بخش **Assets** فایل `Share-VPN-<version>.dmg` را دانلود کنید (یک `.zip` هم هست).
+۲. فایل dmg را باز کنید و **Share VPN.app** را روی پوشه **Applications** که کنارش است بکشید.
 ۳. بار اول macOS هشدار «توسعه‌دهنده ناشناس» می‌دهد (اپ امضای ساده دارد و notarize نشده). یا **راست‌کلیک روی اپ ← Open ← Open** را بزنید، یا این دستور را اجرا کنید:
 
    ```bash
