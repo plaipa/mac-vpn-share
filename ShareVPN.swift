@@ -94,9 +94,15 @@ func localizedResult(_ out: String, _ lang: Lang) -> String {
     }.joined(separator: "\n")
 }
 
+/// Forces a right-to-left base direction for every line, so Persian text that starts with a Latin word,
+/// a number or a bullet doesn't get reordered. (U+200F = right-to-left mark)
+func rtl(_ s: String) -> String {
+    "\u{200F}" + s.replacingOccurrences(of: "\n", with: "\n\u{200F}")
+}
+
 func tr(_ key: String, _ lang: Lang) -> String {
     guard let v = strings[key] else { return key }
-    return lang == .en ? v.en : v.fa
+    return lang == .en ? v.en : rtl(v.fa)
 }
 
 // MARK: - Help text
@@ -104,6 +110,11 @@ func tr(_ key: String, _ lang: Lang) -> String {
 struct HelpSection: Identifiable { let id = UUID(); let heading: String; let body: String }
 
 func helpSections(_ lang: Lang) -> [HelpSection] {
+    let raw = rawHelpSections(lang)
+    return lang == .fa ? raw.map { HelpSection(heading: rtl($0.heading), body: rtl($0.body)) } : raw
+}
+
+private func rawHelpSections(_ lang: Lang) -> [HelpSection] {
     if lang == .fa {
         return [
             HelpSection(heading: "چه کار می‌کند؟",
