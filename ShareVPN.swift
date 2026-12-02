@@ -63,7 +63,16 @@ private let strings: [String: (en: String, fa: String)] = [
     "msg_no_sharing": ("Internet Sharing is not running. Turn it on in System Settings > General > Sharing first.",
                        "اشتراک اینترنت روشن نیست. اول آن را در System Settings > General > Sharing روشن کنید."),
     "msg_no_script": ("share-vpn.sh was not found inside the app.", "فایل share-vpn.sh داخل اپ پیدا نشد."),
+
+    // About
+    "developer": ("Developer", "توسعه‌دهنده"),
+    "download": ("Download latest version", "دانلود آخرین نسخه"),
+    "github": ("GitHub", "گیت‌هاب"),
 ]
+
+let developerName = "plaipa"
+let projectURL = "https://github.com/plaipa/mac-vpn-share"
+let downloadURL = "https://github.com/plaipa/mac-vpn-share/releases/latest"
 
 /// Translates the helper script's known English messages; unknown text is shown as is.
 func localizedResult(_ out: String, _ lang: Lang) -> String {
@@ -111,6 +120,8 @@ func helpSections(_ lang: Lang) -> [HelpSection] {
                         body: "• مسیر VPN موقت است و با ری‌استارت مک یا قطع و وصل شدن VPN پاک می‌شود؛ دوباره «اعمال» را بزنید.\n• ترافیک اشتراکی فقط به رابط VPN هدایت می‌شود، پس با قطع VPN دستگاه‌ها باید اینترنتشان قطع شود و به اتصال واقعی برنگردند. این در همه شرایط تأیید نشده است؛ به‌عنوان kill switch روی آن حساب نکنید.\n• NAT پلی‌استیشن به خاطر چند لایه NAT احتمالاً «سخت» (Type 3) می‌شود.\n• اگر کند بود، MTU پلی‌استیشن را دستی روی ۱۲۸۰ بگذارید."),
             HelpSection(heading: "نکات حقوقی و حریم خصوصی",
                         body: "Share VPN سرویس VPN ارائه نمی‌دهد و هیچ داده‌ای جمع نمی‌کند: کد شبکه یا ابزار آمارگیری ندارد و فقط تنظیمات شبکه همین مک را عوض می‌کند. استفاده از VPN و اشتراک اتصال با دستگاه‌های دیگر ممکن است در برخی مکان‌ها طبق قانون، شرایط ارائه‌دهنده VPN یا قوانین شبکه محدود باشد و رعایت آن‌ها بر عهده شماست. بدون ضمانت و «همان‌طور که هست» ارائه می‌شود (لایسنس MIT). PlayStation، macOS، Apple، WireGuard و OpenVPN علامت تجاری صاحبان مربوط به خودشان هستند و این پروژه وابسته به آن‌ها یا تأییدشده توسط آن‌ها نیست."),
+            HelpSection(heading: "درباره",
+                        body: "توسعه‌دهنده: \(developerName)\nدانلود آخرین نسخه: \(downloadURL)\nسورس، راهنما به ۱۲ زبان و گزارش مشکل: \(projectURL)"),
         ]
     }
     return [
@@ -128,6 +139,8 @@ func helpSections(_ lang: Lang) -> [HelpSection] {
                     body: "• The VPN routing is temporary: it disappears on reboot or when the VPN reconnects. Press Apply again.\n• Shared traffic is routed only into the VPN interface, so if the VPN drops the devices should lose internet instead of falling back to your real connection. This is not verified in every situation: don't rely on it as a kill switch.\n• The PlayStation's NAT type will likely be \"Strict\" (Type 3) because of several NAT layers.\n• If it is slow, set the PlayStation's MTU manually to 1280."),
         HelpSection(heading: "Legal and privacy",
                     body: "Share VPN does not provide a VPN service and collects no data: it has no network code and no analytics. It only changes network settings on this Mac. VPN use, and sharing a connection with other devices, may be restricted by law, by your VPN provider's terms or by your network's rules in some places; you are responsible for complying with them. Provided as is, without warranty (MIT license). PlayStation, macOS, Apple, WireGuard and OpenVPN are trademarks of their respective owners; this project is not affiliated with or endorsed by them."),
+        HelpSection(heading: "About",
+                    body: "Developer: \(developerName)\nDownload the latest version: \(downloadURL)\nSource code, guides in 12 languages and bug reports: \(projectURL)"),
     ]
 }
 
@@ -371,7 +384,9 @@ struct ContentView: View {
                 settings.tabItem { Text(tr("tab_settings", lang)) }
                 help.tabItem { Text(tr("tab_help", lang)) }
             }
-            .padding(.horizontal, 12).padding(.bottom, 12)
+            .padding(.horizontal, 12).padding(.bottom, 4)
+
+            footer
         }
         .environment(\.layoutDirection, lang == .fa ? .rightToLeft : .leftToRight)
         .frame(minWidth: 600, minHeight: 640)
@@ -379,6 +394,27 @@ struct ContentView: View {
         .onReceive(Timer.publish(every: 5, on: .main, in: .common).autoconnect()) { _ in
             if !m.busy { m.refresh() }
         }
+    }
+
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
+
+    private var footer: some View {
+        HStack(spacing: 6) {
+            Text("\(tr("title", lang)) \(version)")
+            Text("·")
+            Text("\(tr("developer", lang)): \(developerName)")
+            Text("·")
+            Link(tr("download", lang), destination: URL(string: downloadURL)!)
+            Text("·")
+            Link(tr("github", lang), destination: URL(string: projectURL)!)
+            Spacer()
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 10)
     }
 
     private var sharedToText: String {
