@@ -51,7 +51,39 @@ private let strings: [String: (en: String, fa: String)] = [
     "working": ("Working… enter your Mac password when asked.",
                 "در حال انجام… وقتی خواسته شد رمز مک را وارد کنید."),
     "cancelled": ("Cancelled.", "لغو شد."),
+
+    // Results of the privileged helper (share-vpn.sh prints these in English; the app translates them)
+    "msg_routed": ("Done: devices on %@ now go through %@.", "انجام شد: دستگاه‌های %@ حالا از %@ عبور می‌کنند."),
+    "msg_direct": ("Done: shared devices use the direct connection (no VPN).",
+                   "انجام شد: دستگاه‌های اشتراکی از اتصال مستقیم (بدون VPN) استفاده می‌کنند."),
+    "msg_removed": ("Done: VPN routing removed. Shared devices use the direct connection again.",
+                    "انجام شد: مسیر VPN حذف شد. دستگاه‌های اشتراکی دوباره از اتصال مستقیم استفاده می‌کنند."),
+    "msg_no_vpn": ("No VPN detected. Connect the VPN first (it must carry all internet traffic), or choose Direct.",
+                   "VPN پیدا نشد. اول VPN را وصل کنید (باید کل ترافیک اینترنت را از خودش رد کند) یا «مستقیم» را انتخاب کنید."),
+    "msg_no_sharing": ("Internet Sharing is not running. Turn it on in System Settings > General > Sharing first.",
+                       "اشتراک اینترنت روشن نیست. اول آن را در System Settings > General > Sharing روشن کنید."),
+    "msg_no_script": ("share-vpn.sh was not found inside the app.", "فایل share-vpn.sh داخل اپ پیدا نشد."),
 ]
+
+/// Translates the helper script's known English messages; unknown text is shown as is.
+func localizedResult(_ out: String, _ lang: Lang) -> String {
+    if lang == .en { return out }
+    return out.split(separator: "\n", omittingEmptySubsequences: false).map { raw -> String in
+        let l = String(raw).trimmingCharacters(in: .whitespaces)
+        if l.hasPrefix("OK: devices on ") {
+            let parts = String(l.dropFirst("OK: devices on ".count)).components(separatedBy: " now exit through ")
+            if parts.count == 2 {
+                let vpn = parts[1].trimmingCharacters(in: CharacterSet(charactersIn: ". "))
+                return String(format: tr("msg_routed", lang), parts[0], vpn)
+            }
+        }
+        if l.hasPrefix("OK: shared devices use the direct") { return tr("msg_direct", lang) }
+        if l.hasPrefix("OK: VPN routing removed") { return tr("msg_removed", lang) }
+        if l.hasPrefix("WARN: no VPN detected") { return tr("msg_no_vpn", lang) }
+        if l.hasPrefix("WARN: Internet Sharing is not running") { return tr("msg_no_sharing", lang) }
+        return String(raw)
+    }.joined(separator: "\n")
+}
 
 func tr(_ key: String, _ lang: Lang) -> String {
     guard let v = strings[key] else { return key }
@@ -246,7 +278,7 @@ final class Model: ObservableObject {
 
     func privileged(_ sub: String, env: [String: String], lang: Lang) {
         guard let script = Bundle.main.path(forResource: "share-vpn", ofType: "sh") else {
-            message = "share-vpn.sh not found in the app bundle."; return
+            message = tr("msg_no_script", lang); return
         }
         busy = true
         message = tr("working", lang)
@@ -263,7 +295,12 @@ final class Model: ObservableObject {
                     text = tr("cancelled", lang)
                 } else {
                     text = text.replacingOccurrences(of: "execution error: ", with: "")
+                    // osascript appends the exit status, e.g. " (1)"
+                    if let r = text.range(of: #" \(\d+\)$"#, options: .regularExpression) { text.removeSubrange(r) }
+                    text = localizedResult(text, lang)
                 }
+            } else {
+                text = localizedResult(text, lang)
             }
             let finalText = text
             await MainActor.run {
